@@ -1,4 +1,4 @@
-@font-face{font-family:'Noto Serif JP';src:url(/noh-home/1/font/serif-577c0922.woff2) format('woff2');font-weight:300 600;font-display:swap}@font-face{font-family:'Noto Sans JP';src:url(/noh-home/1/font/sans-ed03d3bd.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Noto Serif JP';src:url(/noh-home/1/font/serif-577c0922.woff2) format('woff2');font-weight:300 600;font-display:swap}@font-face{font-family:'Noto Sans JP';src:url(/noh-home/1/font/sans-5560805c.woff2) format('woff2');font-weight:400 700;font-display:swap}
 :root {
   --color-forest: #2C5F2D;       
   --color-moss:   #97BC62;       
@@ -858,3 +858,4 @@ html[lang=en] .say blockquote,html[lang=en] .strips blockquote{text-wrap:balance
 html[lang=ja] .qa summary{word-break:keep-all;overflow-wrap:anywhere}
 @supports (word-break:auto-phrase){html[lang=ja] .qa summary,html[lang=ja] .biz article p,html[lang=ja] .ab-more summary{word-break:auto-phrase}}
 @media (max-width:480px){html[lang=ja] .qa summary{letter-spacing:.01em}}
+@media (max-width:349px){.season .s-copy p.s-sub,.s-copy p.s-sub{font-size:13px;letter-spacing:0}}
