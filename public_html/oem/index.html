@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>150本から作れるオリジナルクラフトビールOEM｜差別化したいお店向け無料診断｜Craft Beer OEM</title>
+  <meta name="description" content="道の駅・アンデルセンなど年間10拠点以上のOEM実績。150本から作れるオリジナルクラフトビール。お店のコンセプト・客層・料理に合うビール企画案を無料診断。リピート率重視のレシピ設計で継続受注多数。">
+  <meta property="og:title" content="150本から作れるオリジナルクラフトビールOEM｜Craft Beer OEM">
+  <meta property="og:description" content="道の駅・アンデルセンなど年間10拠点以上のOEM実績。150本〜小ロット対応。お店の世界観に合うビール企画を無料診断で即提案。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://beer1-oem.jp/images/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://beer1-oem.jp/images/ogp.jpg">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-QJJBCX53YJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-QJJBCX53YJ');
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="nav" id="main-nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <span class="logo-icon">🍺</span>
+      <span class="logo-text">Craft Beer <span class="logo-sub">OEM</span></span>
+    </div>
+    <div class="nav-contact">
+      <a href="tel:09038899469" class="nav-tel">090-3889-9469</a>
+      <a href="mailto:mail@nachubio.com" class="nav-mail">mail@nachubio.com</a>
+    </div>
+    <a href="https://lin.ee/vggIfFu" target="_blank" rel="noopener" class="nav-line">
+      <svg width="16" height="16" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#06C755"/><path d="M33 18.7C33 13.3 27.6 9 21 9S9 13.3 9 18.7c0 4.8 4.3 8.9 10.1 9.6.4.1.9.3 1 .6.1.3.1.7 0 1l-.2.9c0 .3-.2 1.1.9.6 1.2-.5 6.3-3.7 8.6-6.3C31.9 23.1 33 21 33 18.7z" fill="white"/></svg>
+      LINEで相談
+    </a>
+    <button class="nav-cta" onclick="startDiagnosis()">無料診断を始める</button>
+  </div>
+</nav>
+
+<!-- ==================== SEASONAL BANNER ==================== -->
+<div id="seasonal-banner" class="seasonal-banner hidden" role="alert">
+  <div class="seasonal-banner-inner">
+    <span class="seasonal-banner-icon" id="sb-icon"></span>
+    <span class="seasonal-banner-text" id="sb-text"></span>
+    <button class="seasonal-banner-cta" onclick="startDiagnosis()" id="sb-cta"></button>
+  </div>
+  <button class="seasonal-banner-close" onclick="closeSeasonalBanner()" aria-label="閉じる">×</button>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+
+    <div class="hero-text">
+      <div class="hero-badge">🏆 ジャパン・グレートビア・アワーズ 金賞受賞 ｜ HIROSHIMA NOH BREWERY</div>
+      <h1 class="hero-title">
+        うちだけのビールで、<br>お客様の記憶に<br><span class="accent">残る店になる。</span>
+      </h1>
+      <p class="hero-desc">
+        道の駅・有名ベーカリーなどへの納品実績あり。リピート率重視のレシピ設計で、継続発注を多数いただいています。150本の小ロットから、お店の世界観に合うオリジナルビールを一緒に作ります。
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary btn-large" onclick="startDiagnosis()">
+          <span class="btn-icon">🔍</span>
+          お店に合うビール案を無料診断する
+        </button>
+        <p class="hero-note">約5分 ・ 無料 ・ 結果はすぐ表示</p>
+      </div>
+      <div class="hero-facts">
+        <div class="fact-item">
+          <span class="fact-num">150本〜</span>
+          <span class="fact-label">最小ロット</span>
+        </div>
+        <div class="fact-divider"></div>
+        <div class="fact-item">
+          <span class="fact-num">40拠点+</span>
+          <span class="fact-label">取引先実績</span>
+        </div>
+        <div class="fact-divider"></div>
+        <div class="fact-item">
+          <span class="fact-num">25名+</span>
+          <span class="fact-label">連携農家数</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <!-- 実際の商品写真があれば images/hero-beer.jpg として保存してください -->
+      <div class="hero-photo-wrap">
+        <img class="hero-photo" src="images/hero-beer.jpg" alt="HIROSHIMA NOH BREWERYのオリジナルクラフトビール" loading="eager" onerror="this.style.display='none'">
+        <!-- 写真がない間はSVGイラストを表示 -->
+        <div class="hero-bottle-stage">
+          <div class="hero-bottle-glow"></div>
+          <svg class="hero-bottle-svg" viewBox="0 0 320 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="glassL" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="#2a1406"/>
+                <stop offset="28%"  stop-color="#6b3510"/>
+                <stop offset="52%"  stop-color="#9a5220"/>
+                <stop offset="72%"  stop-color="#7a4018"/>
+                <stop offset="100%" stop-color="#2a1406"/>
+              </linearGradient>
+              <linearGradient id="neckL" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="#2a1406"/>
+                <stop offset="35%"  stop-color="#7a4018"/>
+                <stop offset="65%"  stop-color="#9a5220"/>
+                <stop offset="100%" stop-color="#2a1406"/>
+              </linearGradient>
+              <linearGradient id="capL" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%"   stop-color="#ddb030"/>
+                <stop offset="100%" stop-color="#a07818"/>
+              </linearGradient>
+              <linearGradient id="labelL" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%"   stop-color="#fdf8ef"/>
+                <stop offset="100%" stop-color="#f0e6d0"/>
+              </linearGradient>
+              <linearGradient id="shineL" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="rgba(255,255,255,0)"/>
+                <stop offset="22%"  stop-color="rgba(255,255,255,0.16)"/>
+                <stop offset="38%"  stop-color="rgba(255,255,255,0.24)"/>
+                <stop offset="55%"  stop-color="rgba(255,255,255,0.10)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </linearGradient>
+              <filter id="btlDrop" x="-25%" y="-5%" width="150%" height="115%">
+                <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#000" flood-opacity="0.55"/>
+              </filter>
+              <filter id="labelGlow" x="-10%" y="-10%" width="120%" height="120%">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+              </filter>
+            </defs>
+
+            <!-- 床の影 -->
+            <ellipse cx="160" cy="462" rx="72" ry="10" fill="rgba(0,0,0,0.35)"/>
+
+            <!-- ボトル本体 -->
+            <g filter="url(#btlDrop)">
+              <!-- ボディ -->
+              <path d="M106,148 C80,175 76,212 76,240 L76,406 C76,428 108,442 160,442 C212,442 244,428 244,406 L244,240 C244,212 240,175 214,148 Z" fill="url(#glassL)"/>
+              <!-- ボディ上のシェーン（光沢オーバーレイ） -->
+              <path d="M106,148 C80,175 76,212 76,240 L76,406 C76,428 108,442 160,442 C212,442 244,428 244,406 L244,240 C244,212 240,175 214,148 Z" fill="url(#shineL)"/>
+              <!-- ネック -->
+              <rect x="134" y="50" width="52" height="102" rx="14" fill="url(#neckL)"/>
+              <!-- ネック光沢 -->
+              <rect x="141" y="54" width="12" height="88" rx="6" fill="rgba(255,255,255,0.12)"/>
+              <!-- 王冠キャップ -->
+              <rect x="128" y="24" width="64" height="32" rx="12" fill="url(#capL)"/>
+              <!-- キャップ光沢 -->
+              <rect x="134" y="28" width="46" height="10" rx="5" fill="rgba(255,255,255,0.28)"/>
+              <!-- キャップ下線 -->
+              <rect x="128" y="50" width="64" height="5" rx="0" fill="rgba(0,0,0,0.25)"/>
+
+              <!-- ラベル -->
+              <rect x="84" y="258" width="152" height="148" rx="10" fill="url(#labelL)"/>
+              <!-- ラベル外枠 -->
+              <rect x="89" y="263" width="142" height="138" rx="7" fill="none" stroke="#c9a227" stroke-width="2"/>
+              <!-- ラベル上部ゴールドバー -->
+              <rect x="89" y="263" width="142" height="22" rx="7" fill="#c9a227"/>
+              <rect x="89" y="277" width="142" height="8" rx="0" fill="#c9a227"/>
+              <!-- タイトル行 -->
+              <rect x="100" y="294" width="120" height="8" rx="4" fill="#2c1a0e" opacity="0.75"/>
+              <!-- メインタイトル（太め） -->
+              <rect x="100" y="308" width="120" height="20" rx="5" fill="#2c1a0e"/>
+              <!-- サブライン -->
+              <rect x="100" y="335" width="88" height="5" rx="2.5" fill="#2c1a0e" opacity="0.22"/>
+              <rect x="100" y="346" width="120" height="4" rx="2" fill="#c9a227" opacity="0.55"/>
+              <rect x="100" y="356" width="66" height="4" rx="2" fill="#2c1a0e" opacity="0.18"/>
+              <!-- ボトムバー -->
+              <rect x="100" y="374" width="120" height="11" rx="4" fill="#c9a227" opacity="0.22"/>
+              <rect x="89" y="393" width="142" height="8" rx="0" fill="#c9a227" opacity="0.40"/>
+              <rect x="89" y="393" width="142" height="8" rx="7" fill="#c9a227" opacity="0.40"/>
+
+              <!-- ボディ左エッジ光沢 -->
+              <path d="M88,162 C80,188 78,215 78,240 L78,360" stroke="rgba(255,255,255,0.16)" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <!-- ボディ中央細光沢 -->
+              <path d="M148,154 C142,178 140,202 140,226 L140,258" stroke="rgba(255,255,255,0.09)" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <!-- 浮かぶ泡 -->
+            <circle cx="72"  cy="400" r="4.5" fill="rgba(201,162,39,0.42)"/>
+            <circle cx="250" cy="368" r="3"   fill="rgba(201,162,39,0.34)"/>
+            <circle cx="62"  cy="332" r="2.5" fill="rgba(201,162,39,0.28)"/>
+            <circle cx="258" cy="310" r="3.5" fill="rgba(201,162,39,0.24)"/>
+            <circle cx="68"  cy="272" r="2"   fill="rgba(201,162,39,0.22)"/>
+            <circle cx="252" cy="248" r="2.5" fill="rgba(201,162,39,0.20)"/>
+            <circle cx="160" cy="450" r="2"   fill="rgba(201,162,39,0.18)"/>
+
+            <!-- ホップ（右上、大） -->
+            <g transform="translate(270,62) rotate(18)" opacity="0.48">
+              <line x1="0" y1="24" x2="0" y2="-36" stroke="#3a5e2a" stroke-width="2"/>
+              <ellipse cx="0"   cy="-38" rx="11" ry="19" fill="#4e8442"/>
+              <ellipse cx="-16" cy="10"  rx="11" ry="19" fill="#3d6835" transform="rotate(60)"/>
+              <ellipse cx="16"  cy="10"  rx="11" ry="19" fill="#5a9048" transform="rotate(-60)"/>
+              <circle  cx="0"   cy="0"   r="6"   fill="#3d6835"/>
+              <line x1="0" y1="0" x2="0"   y2="-20" stroke="#2e5228" stroke-width="1.8"/>
+              <line x1="0" y1="0" x2="-14" y2="8"   stroke="#2e5228" stroke-width="1.8" transform="rotate(60)"/>
+              <line x1="0" y1="0" x2="14"  y2="8"   stroke="#2e5228" stroke-width="1.8" transform="rotate(-60)"/>
+            </g>
+            <!-- ホップ（左下、小） -->
+            <g transform="translate(44,400) rotate(-30)" opacity="0.30">
+              <ellipse cx="0"   cy="-14" rx="8"  ry="13" fill="#4a7c40"/>
+              <ellipse cx="-11" cy="7"   rx="8"  ry="13" fill="#3d6835" transform="rotate(60)"/>
+              <ellipse cx="11"  cy="7"   rx="8"  ry="13" fill="#558a4a" transform="rotate(-60)"/>
+              <circle  cx="0"   cy="0"   r="4.5" fill="#3d6835"/>
+            </g>
+
+            <!-- 麦穂（左上） -->
+            <g transform="translate(42,110) rotate(-40)" opacity="0.32">
+              <line x1="0" y1="0" x2="0" y2="-60" stroke="#c9a227" stroke-width="1.8"/>
+              <ellipse cx="-9"  cy="-20" rx="6" ry="11" fill="#c9a227" transform="rotate(-22,-9,-20)"/>
+              <ellipse cx="9"   cy="-30" rx="6" ry="11" fill="#b8911e" transform="rotate(22,9,-30)"/>
+              <ellipse cx="-8"  cy="-42" rx="5" ry="10" fill="#c9a227" transform="rotate(-20,-8,-42)"/>
+              <ellipse cx="7"   cy="-52" rx="5" ry="9"  fill="#b8911e" transform="rotate(20,7,-52)"/>
+              <ellipse cx="0"   cy="-60" rx="4" ry="7"  fill="#c9a227"/>
+            </g>
+            <!-- 麦穂（右下、小） -->
+            <g transform="translate(284,370) rotate(35)" opacity="0.20">
+              <line x1="0" y1="0" x2="0" y2="-42" stroke="#c9a227" stroke-width="1.5"/>
+              <ellipse cx="-7"  cy="-14" rx="5" ry="9" fill="#c9a227" transform="rotate(-20,-7,-14)"/>
+              <ellipse cx="7"   cy="-22" rx="5" ry="9" fill="#b8911e" transform="rotate(20,7,-22)"/>
+              <ellipse cx="-6"  cy="-32" rx="4" ry="8" fill="#c9a227" transform="rotate(-18,-6,-32)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== PAIN POINTS ==================== -->
+<section class="pain" id="pain">
+  <div class="section-inner">
+    <div class="section-label">こんなお店のご相談、多数あります</div>
+    <h2 class="section-title">「あるある」悩みから始まる<br>ビール企画</h2>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-quote">"</div>
+        <p>オリジナルビールを作りたいけど、どんな味にすればいいか全く分からない…</p>
+        <div class="pain-type">居酒屋オーナー</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-quote">"</div>
+        <p>地元の素材を使ったビールを土産品にしたいが、何から始めればいいのか</p>
+        <div class="pain-type">観光地土産店</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-quote">"</div>
+        <p>うちのレストランの料理に合うビールが既存商品にない。独自で作れないかな</p>
+        <div class="pain-type">レストラン・ビストロ</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-quote">"</div>
+        <p>旅館の食事に合う、ここでしか飲めないお酒をオリジナルで作って差別化したい</p>
+        <div class="pain-type">旅館・温泉宿</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-quote">"</div>
+        <p>小ロットで試せるのは知ってるけど、最低何本から？販売価格はどう設定すればいい？</p>
+        <div class="pain-type">カフェ・バー</div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-quote">"</div>
+        <p>周りのお店と被らない、うちらしいクラフトビールを作りたい</p>
+        <div class="pain-type">ブルーパブ・飲食店</div>
+      </div>
+    </div>
+    <div class="pain-cta">
+      <p>どの悩みも、診断から相談を始められます。</p>
+      <button class="btn-primary" onclick="startDiagnosis()">無料で診断してみる →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VALUE ==================== -->
+<section class="value" id="value">
+  <div class="section-inner">
+    <div class="section-label">このサービスでできること</div>
+    <h2 class="section-title">「なんとなく作りたい」を<br>「これで行こう」に変える</h2>
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="value-icon">🏷️</div>
+        <h3>150本からOK</h3>
+        <p>初めての試験展開でも無理のないロットから始められます。販売したい価格帯に合わせて方向性を整理するので、価格設計も含めて相談できます。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🎯</div>
+        <h3>お店の個性を反映</h3>
+        <p>味・香り・色・副原料・世界観まで、お店のコンセプトに合わせて企画します。どこにでもある味にはしません。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">📋</div>
+        <h3>診断結果がそのまま企画書</h3>
+        <p>診断結果にはビアスタイル・ABV・IBU・副原料・提供シーンまで記載。これを持ってそのまま相談に来れます。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">💬</div>
+        <h3>ビール知識ゼロでも進めやすい</h3>
+        <p>「IPAとラガーの違いも分からない」でも大丈夫。お店の情報を入れるだけで、あとはこちらが整理します。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🍽️</div>
+        <h3>料理・場面との相性を重視</h3>
+        <p>メニューとの相性、提供シーン、客層への訴求まで考えた企画提案。「売れるビール」をゴールにします。</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🚀</div>
+        <h3>相談しやすい体制</h3>
+        <p>まだ発注を決めていなくても歓迎です。方向性を整理するだけの相談からスタートできます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CREDIBILITY ==================== -->
+<section class="credibility" id="credibility">
+  <div class="section-inner">
+    <div class="section-label">導入実績</div>
+    <h2 class="section-title">道の駅・有名ベーカリーなど、<br>全国の店舗で継続採用されています</h2>
+
+    <div class="cred-lead">
+      <p>HIROSHIMA NOH BREWERYは年間30種以上の新レシピを開発。農業も手がける醸造所だからこそ、素材の下処理・旬の見極め・保存安定性まで一気通貫で対応できます。リピート率を重視した設計により、1ロット完売後すぐに次のご注文をいただくケースが多数。</p>
+    </div>
+
+    <div class="cred-grid">
+      <div class="cred-card">
+        <!-- 写真: images/takano-beer.jpg として保存してください -->
+        <figure class="cred-img" data-label="道の駅たかの 商品写真">
+          <img src="images/takano-beer.jpg" alt="道の駅たかののオリジナルクラフトビール（りんご・トマト・米）" loading="lazy" onerror="this.parentElement.classList.add('cred-img--empty')">
+        </figure>
+        <div class="cred-card-body">
+          <div class="cred-client">道の駅たかの<span class="cred-loc">広島県庄原市</span></div>
+          <div class="cred-detail">りんご・トマト・米を使ったクラフトビールを共同開発。地域素材を最大限に活かしたレシピが評判を呼び、<strong>年間4,000本・通年販売</strong>を継続中。</div>
+          <a class="cred-media" href="https://www.chugoku-np.co.jp/articles/-/436127" target="_blank" rel="noopener">📰 中国新聞デジタルに掲載</a>
+        </div>
+      </div>
+      <div class="cred-card">
+        <!-- 写真: images/sera-beer.jpg として保存してください -->
+        <figure class="cred-img" data-label="世羅道の駅 商品写真">
+          <img src="images/sera-beer.jpg" alt="世羅道の駅のオリジナルクラフトビール（ぶどう・梨・いちごなど）" loading="lazy" onerror="this.parentElement.classList.add('cred-img--empty')">
+        </figure>
+        <div class="cred-card-body">
+          <div class="cred-client">世羅道の駅<span class="cred-loc">広島県世羅町</span></div>
+          <div class="cred-detail">コーヒー・ぶどう・梨・米・いちご・さつまいもなど、多品種の地域素材を季節ごとに活用。<strong>年間2,000本・通年ラインナップ</strong>として定着。</div>
+        </div>
+      </div>
+      <div class="cred-card cred-card--featured">
+        <!-- 写真: images/andersen-beer.jpg として保存してください -->
+        <figure class="cred-img" data-label="アンデルセン 商品写真">
+          <img src="images/andersen-beer.jpg" alt="株式会社アンデルセンのパンから生まれたクラフトビール" loading="lazy" onerror="this.parentElement.classList.add('cred-img--empty')">
+        </figure>
+        <div class="cred-card-body">
+          <div class="cred-client">株式会社アンデルセン<span class="cred-loc">広島・全国展開</span></div>
+          <div class="cred-detail">パンを原料にしたクラフトビールをはじめ、りんご・季節限定パンとのコラボビールも開発。<strong>年間3,000本・通年</strong>で継続受注中。</div>
+          <a class="cred-media" href="https://prtimes.jp/main/html/rd/p/000000064.000009964.html" target="_blank" rel="noopener">📰 PR TIMESに掲載</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cred-media-row">
+      <div class="cred-media-row-label">メディア掲載実績</div>
+      <div class="cred-media-row-logos">
+        <a class="media-logo-badge media-logo-badge--np" href="https://www.chugoku-np.co.jp/articles/-/436127" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect width="16" height="16" rx="3" fill="currentColor" opacity="0.15"/><path d="M2 4h12M2 7h8M2 10h10M2 13h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          中国新聞デジタル
+        </a>
+        <a class="media-logo-badge media-logo-badge--pt" href="https://prtimes.jp/main/html/rd/p/000000064.000009964.html" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect width="16" height="16" rx="3" fill="currentColor" opacity="0.15"/><path d="M3 4h5c1.7 0 2.5 1 2.5 2.5S9.7 9 8 9H3M3 4v9M3 9h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          PR TIMES
+        </a>
+      </div>
+    </div>
+
+    <div class="cred-summary">
+      <div class="cred-stat">
+        <span class="cred-stat-num">40拠点以上</span>
+        <span class="cred-stat-label">取引先累計実績</span>
+      </div>
+      <div class="cred-stat">
+        <span class="cred-stat-num">25名以上</span>
+        <span class="cred-stat-label">連携農家数</span>
+      </div>
+      <div class="cred-stat">
+        <span class="cred-stat-num">30種+/年</span>
+        <span class="cred-stat-label">新レシピ開発数</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BREWER ==================== -->
+<section class="brewer" id="brewer">
+  <div class="section-inner">
+    <div class="section-label">醸造家・代表紹介</div>
+    <div class="brewer-profile">
+
+      <div class="brewer-photo-col">
+        <div class="brewer-photo-wrap">
+          <!-- 写真: images/brewer.jpg として保存してください -->
+          <img class="brewer-photo" src="images/brewer.jpg" alt="岡田アントニールイス HIROSHIMA NOH BREWERY 代表" loading="lazy" onerror="this.parentElement.classList.add('brewer-photo--empty')">
+          <div class="brewer-photo-placeholder" aria-hidden="true">
+            <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="46" r="30" fill="#5c3318" opacity="0.6"/>
+              <path d="M10,140 Q10,90 60,90 Q110,90 110,140Z" fill="#5c3318" opacity="0.4"/>
+            </svg>
+            <div class="brewer-placeholder-label">岡田 アントニールイス</div>
+          </div>
+        </div>
+        <div class="brewer-award-badges">
+          <div class="brewer-award-item">🏆 ジャパン・グレートビア・アワーズ 金賞</div>
+          <div class="brewer-award-item">🌟 2024年 みよしブランド認定</div>
+        </div>
+      </div>
+
+      <div class="brewer-text-col">
+        <div class="brewer-name-block">
+          <div class="brewer-name">岡田 アントニールイス</div>
+          <div class="brewer-title">HIROSHIMA NOH BREWERY 代表醸造家</div>
+        </div>
+        <blockquote class="brewer-quote">
+          「農業の価値を、ビールという形で<br>もっと広げたい」
+        </blockquote>
+        <p class="brewer-bio">広島の農家と連携し、規格外を含む地域素材を活かしたクラフトビールづくりに取り組んでいます。2018年創業、2022年にクラフトビール事業をスタート。現在は広島県内外25名以上の農家と直接連携し、取引先は40か所以上。農業から手がける醸造所だからこそ、素材の下処理・旬の見極め・保存安定性まで一気通貫で対応できます。</p>
+        <div class="brewer-timeline">
+          <div class="brewer-tl-item">
+            <span class="brewer-tl-year">2018</span>
+            <span class="brewer-tl-text">HIROSHIMA NOH BREWERY 創業</span>
+          </div>
+          <div class="brewer-tl-item">
+            <span class="brewer-tl-year">2022</span>
+            <span class="brewer-tl-text">クラフトビール事業スタート</span>
+          </div>
+          <div class="brewer-tl-item">
+            <span class="brewer-tl-year">2023</span>
+            <span class="brewer-tl-text">イベント出店年間30回・取引先30拠点超え</span>
+          </div>
+          <div class="brewer-tl-item">
+            <span class="brewer-tl-year">2024</span>
+            <span class="brewer-tl-text">みよしブランド認定・グレートビアアワーズ 金賞受賞</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STRENGTH ==================== -->
+<section class="strength" id="strength">
+  <div class="section-inner">
+    <div class="section-label">農業×醸造だからできること</div>
+    <h2 class="section-title">単なるOEMではなく、<br>「背景のあるビール」をつくれる理由</h2>
+
+    <div class="strength-grid">
+      <div class="strength-card">
+        <div class="strength-icon">🌾</div>
+        <h3>農家と直接つながっているから<br>素材力が違う</h3>
+        <p>ピオーネ・八朔・蜂蜜・もち麦など、地域素材を産地直でビールに活かせます。規格外品・未利用素材も原料として活用。「なぜその素材か」のストーリーが商品の価値になります。</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-icon">📖</div>
+        <h3>素材選びから販売の見せ方まで<br>一貫してサポート</h3>
+        <p>味づくりだけでなく、スタッフの説明トーク・POP文言・SNS訴求軸まで一緒に考えます。「売れるビール」にするための伴走型の支援です。</p>
+      </div>
+      <div class="strength-card">
+        <div class="strength-icon">🔬</div>
+        <h3>年間30種以上の試作から<br>生まれた設計知見</h3>
+        <p>季節ごとの素材変動・保存安定性・発酵条件まで把握しているからこそ、初回から品質の安定したレシピを提案。試作の失敗リスクを最小限に抑えます。</p>
+      </div>
+    </div>
+
+    <div class="strength-vs">
+      <div class="strength-vs-label">他社OEMとの比較</div>
+      <div class="strength-vs-table">
+        <div class="vs-row vs-header">
+          <div class="vs-col-item"></div>
+          <div class="vs-col-us">HIROSHIMA NOH BREWERY</div>
+          <div class="vs-col-other">一般的なOEM</div>
+        </div>
+        <div class="vs-row">
+          <div class="vs-col-item">素材の調達</div>
+          <div class="vs-col-us">✅ 農家直連携・地域素材に強い</div>
+          <div class="vs-col-other">汎用素材中心が多い</div>
+        </div>
+        <div class="vs-row">
+          <div class="vs-col-item">ストーリー設計</div>
+          <div class="vs-col-us">✅ 素材の背景ごと提案</div>
+          <div class="vs-col-other">レシピのみの提供が多い</div>
+        </div>
+        <div class="vs-row">
+          <div class="vs-col-item">最小ロット</div>
+          <div class="vs-col-us">✅ 150本〜</div>
+          <div class="vs-col-other">500〜1,000本が多い</div>
+        </div>
+        <div class="vs-row">
+          <div class="vs-col-item">販売・運用支援</div>
+          <div class="vs-col-us">✅ POP・トーク・SNS軸まで</div>
+          <div class="vs-col-other">製造のみのことが多い</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VOICES ==================== -->
+<section class="voices" id="voices">
+  <div class="section-inner">
+    <div class="section-label">お客様の声</div>
+    <h2 class="section-title">実際にご利用いただいた<br>お店・店舗の方から</h2>
+    <div class="voices-grid">
+      <div class="voice-card">
+        <div class="voice-quote-icon">"</div>
+        <p class="voice-text">料理に合わせやすく、お客様にも提案しやすいクラフトビールです。</p>
+        <div class="voice-from">飲食店オーナー</div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-quote-icon">"</div>
+        <p class="voice-text">地域素材のストーリーがあるので、メニューで紹介しやすいです。</p>
+        <div class="voice-from">飲食店スタッフ</div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-quote-icon">"</div>
+        <p class="voice-text">個性的なのに飲みにくくなく、初めての方にもすすめやすいです。</p>
+        <div class="voice-from">カフェ・バー担当者</div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-quote-icon">"</div>
+        <p class="voice-text">ラベルや素材のストーリー性があり、売り場で目を引きます。</p>
+        <div class="voice-from">道の駅・小売担当者</div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-quote-icon">"</div>
+        <p class="voice-text">広島らしさが伝わるので、ギフトや話題商品として動きやすいです。</p>
+        <div class="voice-from">土産店・物販担当者</div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-quote-icon">"</div>
+        <p class="voice-text">クラフトビールに詳しくなくても飲みやすくて、おいしかったです。</p>
+        <div class="voice-from">一般のお客様</div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-quote-icon">"</div>
+        <p class="voice-text">果実や地域素材の香りがしっかり感じられて印象に残りました。</p>
+        <div class="voice-from">一般のお客様</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MINI CTA ==================== -->
+<div class="mini-cta-band">
+  <div class="mini-cta-inner">
+    <div class="mini-cta-text">
+      <p class="mini-cta-lead">ここまで読んでいただいた方へ</p>
+      <p class="mini-cta-body">診断は無料・約5分。結果はすぐ表示されます。<br>まず試してみませんか？</p>
+    </div>
+    <button class="btn-primary mini-cta-btn" onclick="startDiagnosis()">
+      <span class="btn-icon">🔍</span>無料診断を始める
+    </button>
+  </div>
+</div>
+
+<!-- ==================== HOW IT WORKS ==================== -->
+<section class="flow" id="flow">
+  <div class="section-inner">
+    <div class="section-label">ご利用の流れ</div>
+    <h2 class="section-title">診断から試作まで、<br>5ステップで進めやすい</h2>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="step-num">01</div>
+        <div class="step-content-box">
+          <h3>診断フォームに答える</h3>
+          <p>業態・客層・料理・味の方向性など16問に答えるだけ。約5分で完了します。</p>
+        </div>
+      </div>
+      <div class="flow-arrow">▼</div>
+      <div class="flow-step">
+        <div class="step-num">02</div>
+        <div class="step-content-box">
+          <h3>診断結果が即時表示</h3>
+          <p>おすすめのビアスタイル・ABV・IBU・副原料・販売シーンなどが丸ごと表示されます。</p>
+        </div>
+      </div>
+      <div class="flow-arrow">▼</div>
+      <div class="flow-step">
+        <div class="step-num">03</div>
+        <div class="step-content-box">
+          <h3>診断結果ごと問い合わせ・ヒアリング</h3>
+          <p>結果はそのまま問い合わせフォームへ転記。初回から「企画のたたき台」がある状態で相談できます。</p>
+        </div>
+      </div>
+      <div class="flow-arrow">▼</div>
+      <div class="flow-step">
+        <div class="step-num">04</div>
+        <div class="step-content-box">
+          <h3>レギュラービール6種を無料送付 <span class="flow-tag">発注確定後</span></h3>
+          <p>弊社のレギュラー品6種を飲み比べていただき、「これより甘め」「この香りの方向で」などのフィードバックで味の方向性を確定。言葉より実物で合わせることで、認識のズレを防ぎます。</p>
+        </div>
+      </div>
+      <div class="flow-arrow">▼</div>
+      <div class="flow-step">
+        <div class="step-num">05</div>
+        <div class="step-content-box">
+          <h3>試作（35本〜）→ 本発注へ</h3>
+          <p>試作は35本・1本800円（税別）から。実物で味を確認してから本発注（150本〜）に進む流れです。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DIAGNOSIS PREVIEW ==================== -->
+<section class="preview" id="diagnosis-preview">
+  <div class="section-inner">
+    <div class="section-label">診断で分かること</div>
+    <h2 class="section-title">こんな情報が、診断後に<br>丸ごと手に入ります</h2>
+    <div class="preview-main-grid">
+      <div class="preview-main-item">
+        <div class="preview-main-icon">🍺</div>
+        <div class="preview-main-body">
+          <div class="preview-main-title">おすすめビアスタイル</div>
+          <div class="preview-main-sub">例：フルーツヴァイツェン、セッションIPA</div>
+        </div>
+      </div>
+      <div class="preview-main-item">
+        <div class="preview-main-icon">🌿</div>
+        <div class="preview-main-body">
+          <div class="preview-main-title">副原料・素材の方向性</div>
+          <div class="preview-main-sub">地域素材・フルーツ・茶葉など具体提案</div>
+        </div>
+      </div>
+      <div class="preview-main-item">
+        <div class="preview-main-icon">🍽️</div>
+        <div class="preview-main-body">
+          <div class="preview-main-title">料理・提供シーンとの相性</div>
+          <div class="preview-main-sub">食中酒・乾杯・ギフトなど用途別に整理</div>
+        </div>
+      </div>
+      <div class="preview-main-item">
+        <div class="preview-main-icon">💬</div>
+        <div class="preview-main-body">
+          <div class="preview-main-title">スタッフの説明トーク＆POP文言</div>
+          <div class="preview-main-sub">そのまま使えるセールストークを生成</div>
+        </div>
+      </div>
+      <div class="preview-main-item">
+        <div class="preview-main-icon">📱</div>
+        <div class="preview-main-body">
+          <div class="preview-main-title">SNS・メディア向け訴求軸</div>
+          <div class="preview-main-sub">話題になりやすい切り口を提案</div>
+        </div>
+      </div>
+      <div class="preview-main-item">
+        <div class="preview-main-icon">🎯</div>
+        <div class="preview-main-body">
+          <div class="preview-main-title">この企画がハマる理由</div>
+          <div class="preview-main-sub">お店の強みとビールの方向性が一致する根拠</div>
+        </div>
+      </div>
+    </div>
+    <!-- 診断結果モックアップ -->
+    <div class="result-mockup" aria-label="診断結果サンプル表示">
+      <div class="mockup-label">診断結果サンプル（実際の表示イメージ）</div>
+      <div class="mockup-card">
+        <div class="mockup-header">
+          <span class="mockup-type-icon">🍑</span>
+          <div>
+            <div class="mockup-type">フルーティー＆アロマティック</div>
+            <div class="mockup-tagline">香りで驚かせ、飲み口で納得させる一杯</div>
+          </div>
+        </div>
+        <div class="mockup-specs">
+          <div class="mockup-spec"><span class="mockup-spec-label">スタイル</span><span class="mockup-spec-val">フルーツヴァイツェン / フルーツセゾン</span></div>
+          <div class="mockup-spec"><span class="mockup-spec-label">ABV</span><span class="mockup-spec-val">4.5〜5.5%</span></div>
+          <div class="mockup-spec"><span class="mockup-spec-label">IBU</span><span class="mockup-spec-val">10〜22 IBU</span></div>
+          <div class="mockup-spec"><span class="mockup-spec-label">副原料候補</span><span class="mockup-spec-val">旬のフルーツ・柑橘・花</span></div>
+        </div>
+        <div class="mockup-bars" id="mockup-bars">
+          <div class="mockup-bar-row"><span>🌿苦み</span><div class="mockup-bar"><div class="mockup-bar-fill mockup-bar--bitter" data-width="40"></div></div><span class="mockup-bar-val">2/5</span></div>
+          <div class="mockup-bar-row"><span>🍑甘み</span><div class="mockup-bar"><div class="mockup-bar-fill mockup-bar--sweet" data-width="80"></div></div><span class="mockup-bar-val">4/5</span></div>
+          <div class="mockup-bar-row"><span>🌸香り</span><div class="mockup-bar"><div class="mockup-bar-fill mockup-bar--aroma" data-width="100"></div></div><span class="mockup-bar-val">5/5</span></div>
+          <div class="mockup-bar-row"><span>🍺コク</span><div class="mockup-bar"><div class="mockup-bar-fill mockup-bar--body" data-width="60"></div></div><span class="mockup-bar-val">3/5</span></div>
+        </div>
+        <div class="mockup-proposals">
+          <div class="mockup-proposal mockup-proposal--main">🎯 本命案：フルーツエール</div>
+          <div class="mockup-proposal mockup-proposal--easy">🤝 売りやすさ重視案：ゴールデンエール</div>
+          <div class="mockup-proposal mockup-proposal--buzz">✨ 話題性重視案：ヘイジーIPA</div>
+        </div>
+        <div class="mockup-more">＋ スタッフ説明トーク・POP文言・ネーミング案・SNS訴求軸 など多数</div>
+      </div>
+    </div>
+
+    <details class="preview-more">
+      <summary>他にも ABV・IBU・ボディ感・色・香り・ネーミング案・季節展開など10項目以上が表示されます</summary>
+      <div class="preview-grid">
+        <div class="preview-item"><span class="preview-dot"></span><span>想定アルコール度数（ABV）</span></div>
+        <div class="preview-item"><span class="preview-dot"></span><span>苦みの目安（IBU）</span></div>
+        <div class="preview-item"><span class="preview-dot"></span><span>ボディ感・炭酸感の方向性</span></div>
+        <div class="preview-item"><span class="preview-dot"></span><span>色の目安（SRM）</span></div>
+        <div class="preview-item"><span class="preview-dot"></span><span>香りの方向性と出し方</span></div>
+        <div class="preview-item"><span class="preview-dot"></span><span>向いている販売の見せ方</span></div>
+        <div class="preview-item"><span class="preview-dot"></span><span>ネーミング方向性の提案</span></div>
+        <div class="preview-item"><span class="preview-dot"></span><span>季節限定向きか通年向きかの判定</span></div>
+        <div class="preview-item"><span class="preview-dot"></span><span>競合とかぶりにくいポイント</span></div>
+      </div>
+    </details>
+    <div class="preview-cta">
+      <button class="btn-primary btn-large" onclick="startDiagnosis()">
+        <span class="btn-icon">🔍</span>
+        今すぐ無料診断する
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DIAGNOSIS WIZARD ==================== -->
+<section class="diagnosis-section hidden" id="diagnosis">
+  <div class="section-inner">
+    <div class="diagnosis-header">
+      <h2>お店に合うビール企画を診断</h2>
+      <p>16問に答えるだけで、お店にぴったりな企画案が見えてきます</p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-wrapper">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="progress-label">
+        <span id="progress-step">STEP 1</span>
+        <span id="progress-text">1 / 6 ステップ</span>
+      </div>
+      <div class="progress-encourage" id="progress-encourage">まずは簡単な質問から。約5分で完了します。</div>
+    </div>
+
+    <!-- STEP 1: 店舗基本情報 -->
+    <div class="step-panel active" id="step-1">
+      <div class="step-title-area">
+        <div class="step-badge">STEP 1 / 6</div>
+        <h3 class="step-heading">店舗の基本情報を教えてください</h3>
+        <p class="step-subtext">まずはざっくりした情報から始めましょう。難しく考えなくて大丈夫です。</p>
+      </div>
+
+      <div class="question-group">
+        <div class="question-block" id="q1-block">
+          <label class="question-label">Q1. お店の業態は？ <span class="req">*</span></label>
+          <div class="option-grid">
+            <label class="option-card"><input type="radio" name="q1" value="izakaya"><span class="option-body"><span class="option-icon">🍶</span>居酒屋・ダイニングバー</span></label>
+            <label class="option-card"><input type="radio" name="q1" value="restaurant"><span class="option-body"><span class="option-icon">🍽️</span>レストラン・定食屋</span></label>
+            <label class="option-card"><input type="radio" name="q1" value="bistro"><span class="option-body"><span class="option-icon">🥂</span>ビストロ・フレンチ・イタリアン</span></label>
+            <label class="option-card"><input type="radio" name="q1" value="cafe"><span class="option-body"><span class="option-icon">☕</span>カフェ・スイーツ系</span></label>
+            <label class="option-card"><input type="radio" name="q1" value="ryokan"><span class="option-body"><span class="option-icon">♨️</span>旅館・宿・ホテル</span></label>
+            <label class="option-card"><input type="radio" name="q1" value="souvenir"><span class="option-body"><span class="option-icon">🎁</span>土産物店・物販</span></label>
+            <label class="option-card"><input type="radio" name="q1" value="bar"><span class="option-body"><span class="option-icon">🍺</span>バー・クラフトビール専門</span></label>
+            <label class="option-card"><input type="radio" name="q1" value="other"><span class="option-body"><span class="option-icon">🏪</span>その他</span></label>
+          </div>
+        </div>
+
+        <div class="question-block" id="q2-block">
+          <label class="question-label">Q2. お客さんの客単価（ひとり当たりの目安）は？ <span class="req">*</span></label>
+          <div class="option-list">
+            <label class="option-list-item"><input type="radio" name="q2" value="under1500"><span>〜1,500円（ランチ・軽食メイン）</span></label>
+            <label class="option-list-item"><input type="radio" name="q2" value="1500to2500"><span>1,500〜2,500円</span></label>
+            <label class="option-list-item"><input type="radio" name="q2" value="2500to4000"><span>2,500〜4,000円</span></label>
+            <label class="option-list-item"><input type="radio" name="q2" value="4000to6000"><span>4,000〜6,000円</span></label>
+            <label class="option-list-item"><input type="radio" name="q2" value="over6000"><span>6,000円〜（ハレの日・特別な席）</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: お客様・雰囲気 -->
+    <div class="step-panel" id="step-2">
+      <div class="step-title-area">
+        <div class="step-badge">STEP 2 / 6</div>
+        <h3 class="step-heading">お客様とお店の雰囲気を教えてください</h3>
+        <p class="step-subtext">あと5ステップ。誰に、どんな空間で飲んでもらうかがビールの方向性を決めます。</p>
+      </div>
+
+      <div class="question-group">
+        <div class="question-block" id="q3-block">
+          <label class="question-label">Q3. 主な客層を教えてください（複数選択OK） <span class="req">*</span></label>
+          <div class="option-grid">
+            <label class="option-card check"><input type="checkbox" name="q3" value="tourist"><span class="option-body"><span class="option-icon">✈️</span>観光客・インバウンド</span></label>
+            <label class="option-card check"><input type="checkbox" name="q3" value="local"><span class="option-body"><span class="option-icon">🏘️</span>地元常連客</span></label>
+            <label class="option-card check"><input type="checkbox" name="q3" value="business"><span class="option-body"><span class="option-icon">💼</span>ビジネス接待</span></label>
+            <label class="option-card check"><input type="checkbox" name="q3" value="young"><span class="option-body"><span class="option-icon">🧑</span>20〜30代の若年層</span></label>
+            <label class="option-card check"><input type="checkbox" name="q3" value="family"><span class="option-body"><span class="option-icon">👨‍👩‍👧</span>ファミリー・グループ</span></label>
+            <label class="option-card check"><input type="checkbox" name="q3" value="senior"><span class="option-body"><span class="option-icon">🧓</span>40〜60代の熟年層</span></label>
+            <label class="option-card check"><input type="checkbox" name="q3" value="female"><span class="option-body"><span class="option-icon">👩</span>女性が多い</span></label>
+            <label class="option-card check"><input type="checkbox" name="q3" value="beer_lover"><span class="option-body"><span class="option-icon">🍻</span>クラフトビール好き</span></label>
+          </div>
+        </div>
+
+        <div class="question-block" id="q4-block">
+          <label class="question-label">Q4. お店の世界観・雰囲気に近いものは？ <span class="req">*</span></label>
+          <div class="option-grid">
+            <label class="option-card"><input type="radio" name="q4" value="stylish"><span class="option-body"><span class="option-icon">✨</span>スタイリッシュ・モダン</span></label>
+            <label class="option-card"><input type="radio" name="q4" value="warm"><span class="option-body"><span class="option-icon">🕯️</span>温かみ・アットホーム</span></label>
+            <label class="option-card"><input type="radio" name="q4" value="creative"><span class="option-body"><span class="option-icon">🎨</span>個性的・クリエイティブ</span></label>
+            <label class="option-card"><input type="radio" name="q4" value="japanese"><span class="option-body"><span class="option-icon">⛩️</span>和の雰囲気・和モダン</span></label>
+            <label class="option-card"><input type="radio" name="q4" value="natural"><span class="option-body"><span class="option-icon">🌿</span>自然・ナチュラル・オーガニック</span></label>
+            <label class="option-card"><input type="radio" name="q4" value="urban"><span class="option-body"><span class="option-icon">🏙️</span>都会的・洗練・高級感</span></label>
+            <label class="option-card"><input type="radio" name="q4" value="traditional"><span class="option-body"><span class="option-icon">🏯</span>伝統・格式・老舗感</span></label>
+            <label class="option-card"><input type="radio" name="q4" value="casual"><span class="option-body"><span class="option-icon">😄</span>カジュアル・気軽・楽しい</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: 料理・シーン -->
+    <div class="step-panel" id="step-3">
+      <div class="step-title-area">
+        <div class="step-badge">STEP 3 / 6</div>
+        <h3 class="step-heading">料理と提供シーンを教えてください</h3>
+        <p class="step-subtext">折り返し地点！ビールは料理や場面との相性が大切です。どんな場面で飲まれるかを教えてください。</p>
+      </div>
+
+      <div class="question-group">
+        <div class="question-block" id="q5-block">
+          <label class="question-label">Q5. メイン料理・主力商品は？（複数選択OK） <span class="req">*</span></label>
+          <div class="option-grid">
+            <label class="option-card check"><input type="checkbox" name="q5" value="japanese"><span class="option-body"><span class="option-icon">🍱</span>和食・魚料理・寿司</span></label>
+            <label class="option-card check"><input type="checkbox" name="q5" value="meat"><span class="option-body"><span class="option-icon">🥩</span>肉料理・焼き鳥・焼肉</span></label>
+            <label class="option-card check"><input type="checkbox" name="q5" value="italian"><span class="option-body"><span class="option-icon">🍝</span>イタリアン・パスタ・ピザ</span></label>
+            <label class="option-card check"><input type="checkbox" name="q5" value="western"><span class="option-body"><span class="option-icon">🍖</span>洋食・フレンチ</span></label>
+            <label class="option-card check"><input type="checkbox" name="q5" value="snack"><span class="option-body"><span class="option-icon">🍟</span>軽食・おつまみ・揚げ物</span></label>
+            <label class="option-card check"><input type="checkbox" name="q5" value="cheese"><span class="option-body"><span class="option-icon">🧀</span>チーズ・ワイン系</span></label>
+            <label class="option-card check"><input type="checkbox" name="q5" value="sweets"><span class="option-body"><span class="option-icon">🍰</span>スイーツ・デザート</span></label>
+            <label class="option-card check"><input type="checkbox" name="q5" value="local"><span class="option-body"><span class="option-icon">🏞️</span>郷土料理・地元名物</span></label>
+          </div>
+        </div>
+
+        <div class="question-block" id="q6-block">
+          <label class="question-label">Q6. オリジナルビールの主な使い方は？（複数選択OK） <span class="req">*</span></label>
+          <div class="option-grid">
+            <label class="option-card check"><input type="checkbox" name="q6" value="toast"><span class="option-body"><span class="option-icon">🥂</span>乾杯・ウェルカムドリンク</span></label>
+            <label class="option-card check"><input type="checkbox" name="q6" value="food"><span class="option-body"><span class="option-icon">🍽️</span>食中酒・料理と一緒に</span></label>
+            <label class="option-card check"><input type="checkbox" name="q6" value="dessert"><span class="option-body"><span class="option-icon">🍮</span>食後・デザートと</span></label>
+            <label class="option-card check"><input type="checkbox" name="q6" value="gift"><span class="option-body"><span class="option-icon">🎁</span>ギフト・手土産・お土産</span></label>
+            <label class="option-card check"><input type="checkbox" name="q6" value="memorial"><span class="option-body"><span class="option-icon">🎉</span>記念商品・イベント限定</span></label>
+            <label class="option-card check"><input type="checkbox" name="q6" value="takeout"><span class="option-body"><span class="option-icon">🛍️</span>テイクアウト・物販</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: 味・香り -->
+    <div class="step-panel" id="step-4">
+      <div class="step-title-area">
+        <div class="step-badge">STEP 4 / 6</div>
+        <h3 class="step-heading">味と香りの方向性を教えてください</h3>
+        <p class="step-subtext">あと3ステップ。イメージで選んでOKです。「これかも」という感覚で大丈夫です。</p>
+      </div>
+
+      <div class="question-group">
+        <div class="question-block" id="q7-block">
+          <label class="question-label">Q7. 味わいのイメージ（複数選択OK） <span class="req">*</span></label>
+          <div class="option-grid">
+            <label class="option-card check"><input type="checkbox" name="q7" value="clean"><span class="option-body"><span class="option-icon">💧</span>すっきり・クリーン</span></label>
+            <label class="option-card check"><input type="checkbox" name="q7" value="fruity"><span class="option-body"><span class="option-icon">🍑</span>フルーティー・甘みあり</span></label>
+            <label class="option-card check"><input type="checkbox" name="q7" value="bitter"><span class="option-body"><span class="option-icon">🌿</span>苦みあり・ホップ感</span></label>
+            <label class="option-card check"><input type="checkbox" name="q7" value="rich"><span class="option-body"><span class="option-icon">🍫</span>コクあり・深み</span></label>
+            <label class="option-card check"><input type="checkbox" name="q7" value="light"><span class="option-body"><span class="option-icon">🌬️</span>軽やか・飲みやすい</span></label>
+            <label class="option-card check"><input type="checkbox" name="q7" value="elegant"><span class="option-body"><span class="option-icon">🌸</span>華やか・上品</span></label>
+          </div>
+        </div>
+
+        <div class="question-block" id="q8-block">
+          <label class="question-label">Q8. 香りのイメージ（複数選択OK） <span class="req">*</span></label>
+          <div class="option-grid">
+            <label class="option-card check"><input type="checkbox" name="q8" value="hop_aroma"><span class="option-body"><span class="option-icon">🌱</span>ホップの爽やかな香り</span></label>
+            <label class="option-card check"><input type="checkbox" name="q8" value="fruit_aroma"><span class="option-body"><span class="option-icon">🍓</span>フルーツ系の香り</span></label>
+            <label class="option-card check"><input type="checkbox" name="q8" value="malt_aroma"><span class="option-body"><span class="option-icon">🌾</span>麦の香ばしさ</span></label>
+            <label class="option-card check"><input type="checkbox" name="q8" value="floral"><span class="option-body"><span class="option-icon">🌺</span>花・ハーブ系</span></label>
+            <label class="option-card check"><input type="checkbox" name="q8" value="citrus"><span class="option-body"><span class="option-icon">🍋</span>柑橘系・さわやか</span></label>
+            <label class="option-card check"><input type="checkbox" name="q8" value="local_aroma"><span class="option-body"><span class="option-icon">🏔️</span>地域素材・独自素材の香り</span></label>
+            <label class="option-card check"><input type="checkbox" name="q8" value="subtle"><span class="option-body"><span class="option-icon">🤍</span>控えめ・すっきり</span></label>
+          </div>
+        </div>
+
+        <div class="question-block" id="q9-block">
+          <label class="question-label">Q9. 色のイメージは？ <span class="req">*</span></label>
+          <div class="option-grid">
+            <label class="option-card"><input type="radio" name="q9" value="pale"><span class="option-body"><span class="color-dot" style="background:#f5e882;"></span>透き通る薄い色・白系</span></label>
+            <label class="option-card"><input type="radio" name="q9" value="gold"><span class="option-body"><span class="color-dot" style="background:#f5c542;"></span>黄金色・ゴールド</span></label>
+            <label class="option-card"><input type="radio" name="q9" value="amber"><span class="option-body"><span class="color-dot" style="background:#d4860a;"></span>琥珀色・オレンジがかった色</span></label>
+            <label class="option-card"><input type="radio" name="q9" value="dark"><span class="option-body"><span class="color-dot" style="background:#5a2d0c;"></span>深い茶色・ダーク系</span></label>
+            <label class="option-card"><input type="radio" name="q9" value="any"><span class="option-body"><span class="color-dot" style="background:linear-gradient(135deg,#f5e882,#5a2d0c);"></span>こだわらない・素材次第</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: 商品設計 -->
+    <div class="step-panel" id="step-5">
+      <div class="step-title-area">
+        <div class="step-badge">STEP 5 / 6</div>
+        <h3 class="step-heading">商品としての方向性を教えてください</h3>
+        <p class="step-subtext">あと2ステップ！どんな商品として売り出したいか、方針を教えてください。</p>
+      </div>
+
+      <div class="question-group">
+        <div class="question-block" id="q10-block">
+          <label class="question-label">Q10. 飲みやすさと個性、どちらを重視しますか？ <span class="req">*</span></label>
+          <div class="slider-wrapper">
+            <div class="slider-labels">
+              <span>飲みやすさ重視</span>
+              <span>バランス</span>
+              <span>個性・印象重視</span>
+            </div>
+            <input type="range" name="q10" id="q10" min="1" max="5" value="3" class="styled-range">
+            <div class="slider-value-display" id="q10-display">バランス型（3 / 5）</div>
+          </div>
+        </div>
+
+        <div class="question-block" id="q11-block">
+          <label class="question-label">Q11. 季節展開のイメージは？ <span class="req">*</span></label>
+          <div class="option-list">
+            <label class="option-list-item"><input type="radio" name="q11" value="spring"><span>春限定（桜・新緑・さわやか系）</span></label>
+            <label class="option-list-item"><input type="radio" name="q11" value="summer"><span>夏限定（爽快・海・涼し系）</span></label>
+            <label class="option-list-item"><input type="radio" name="q11" value="autumn"><span>秋限定（実り・深み・紅葉系）</span></label>
+            <label class="option-list-item"><input type="radio" name="q11" value="winter"><span>冬限定（温かみ・コク・クリスマス系）</span></label>
+            <label class="option-list-item"><input type="radio" name="q11" value="year_round"><span>通年（定番として売りたい）</span></label>
+            <label class="option-list-item"><input type="radio" name="q11" value="undecided"><span>まだ決まっていない</span></label>
+          </div>
+        </div>
+
+        <div class="question-block" id="q12-block">
+          <label class="question-label">Q12. 販売スタイルは？ <span class="req">*</span></label>
+          <div class="option-list">
+            <label class="option-list-item"><input type="radio" name="q12" value="standard"><span>定番として継続販売したい</span></label>
+            <label class="option-list-item"><input type="radio" name="q12" value="limited"><span>季節限定・数量限定として展開したい</span></label>
+            <label class="option-list-item"><input type="radio" name="q12" value="trial"><span>まず試してみて、反響を見て判断したい</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6: 素材・詳細 -->
+    <div class="step-panel" id="step-6">
+      <div class="step-title-area">
+        <div class="step-badge">STEP 6 / 6</div>
+        <h3 class="step-heading">素材と詳細（任意で入力）</h3>
+        <p class="step-subtext">🎉 最後のステップです！分かる範囲でOK。空欄のまま診断できます。</p>
+      </div>
+
+      <div class="question-group">
+        <div class="question-block" id="q13-block">
+          <label class="question-label">Q13. 使いたい地域素材・副原料の希望があれば（任意）</label>
+          <input type="text" name="q13" id="q13" class="text-input" placeholder="例：ゆず、りんご、地元の茶葉、○○市産の柚子 など">
+          <p class="input-hint">地名・素材名・産地など、思いつくものを自由にどうぞ</p>
+        </div>
+
+        <div class="question-block" id="q14-block">
+          <label class="question-label">Q14. 避けたいNG素材・アレルゲン配慮（任意）</label>
+          <input type="text" name="q14" id="q14" class="text-input" placeholder="例：特定の素材NG、アレルゲン配慮が必要な場合など">
+        </div>
+
+        <div class="question-block" id="q15-block">
+          <label class="question-label">Q15. お客様に、1本あたりいくらくらいで販売したいですか？ <span class="req">*</span></label>
+          <div class="option-list">
+            <label class="option-list-item"><input type="radio" name="q15" value="600to800"><span>600〜800円（導入しやすい価格帯）</span></label>
+            <label class="option-list-item"><input type="radio" name="q15" value="800to1000"><span>800〜1,000円（標準的な価格帯）</span></label>
+            <label class="option-list-item"><input type="radio" name="q15" value="1000to1200"><span>1,000〜1,200円（やや高付加価値）</span></label>
+            <label class="option-list-item"><input type="radio" name="q15" value="over1200"><span>1,200円以上（ギフト・限定・高単価向け）</span></label>
+            <label class="option-list-item"><input type="radio" name="q15" value="unknown"><span>まだ決まっていない</span></label>
+          </div>
+        </div>
+
+        <div class="question-block" id="q16-block">
+          <label class="question-label">Q16. 希望発売時期（任意）</label>
+          <select name="q16" id="q16" class="select-input">
+            <option value="">選択してください（任意）</option>
+            <option value="asap">できるだけ早く</option>
+            <option value="1month">1ヶ月以内</option>
+            <option value="3months">3ヶ月以内</option>
+            <option value="6months">6ヶ月以内</option>
+            <option value="next_spring">来春（3〜4月ごろ）</option>
+            <option value="next_summer">来夏（6〜8月ごろ）</option>
+            <option value="next_autumn">来秋（9〜11月ごろ）</option>
+            <option value="next_winter">来冬（12〜2月ごろ）</option>
+            <option value="undecided">未定</option>
+          </select>
+        </div>
+
+        <!-- Store info for results -->
+        <div class="question-block" id="q_store-block">
+          <label class="question-label">お店の名前（診断結果に表示されます・任意）</label>
+          <input type="text" name="store_name" id="store_name" class="text-input" placeholder="例：〇〇食堂、△△旅館 など">
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="step-nav">
+      <button class="btn-secondary" id="prev-btn" onclick="prevStep()" style="display:none">← 戻る</button>
+      <button class="btn-primary" id="next-btn" onclick="nextStep()">次のステップへ →</button>
+      <button class="btn-primary btn-result" id="result-btn" onclick="showResults()" style="display:none">
+        <span class="btn-icon">✨</span>診断結果を見る
+      </button>
+    </div>
+
+    <div class="validation-msg" id="validation-msg"></div>
+  </div>
+</section>
+
+<!-- ==================== RESULTS ==================== -->
+<section class="results-section hidden" id="results">
+  <div class="section-inner">
+    <div class="results-header">
+      <div class="results-badge">診断完了</div>
+      <h2 id="result-store-name">あなたのお店に合うビール企画</h2>
+      <p class="results-subtitle">以下の企画案を、そのまま相談のたたき台としてお使いください</p>
+    </div>
+
+    <!-- Result Type Banner -->
+    <div class="result-type-banner" id="result-type-banner" data-type="fruity">
+      <div class="result-type-icon" id="result-type-icon">🍺</div>
+      <div class="result-type-info">
+        <div class="result-type-label">あなたのお店に近い定番方向</div>
+        <div class="result-type-name" id="result-type-name">フルーティー＆アロマティック</div>
+        <div class="result-type-tagline" id="result-type-tagline">香りで驚かせ、飲み口で納得させる一杯</div>
+      </div>
+      <div class="result-type-scores" id="result-type-scores">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <!-- 3 Proposals -->
+    <div class="proposals-section">
+      <div class="proposals-intro">
+        <h3 class="proposals-intro-title">3つの企画案を比較する</h3>
+        <p class="proposals-intro-sub">お店のスコアから方向性の異なる3案を生成しました。どれを起点に相談するか、比較して選んでください。</p>
+      </div>
+      <div class="proposals-grid" id="proposals-grid">
+        <!-- filled by JS -->
+      </div>
+      <p class="proposals-note">※ 3案はどれも同時に進められます。「まずこれで試す」「合わせて2案相談する」など、相談の仕方は自由です。</p>
+    </div>
+
+    <!-- Detail Divider -->
+    <div class="detail-divider">
+      <div class="detail-divider-inner">
+        <span class="detail-divider-icon">🎯</span>
+        <span class="detail-divider-label">本命案の詳細スペック</span>
+      </div>
+      <p class="detail-divider-note">以下は本命案をベースにした詳細情報です。ご相談の際の参考にしてください。</p>
+    </div>
+
+    <!-- Spec Cards -->
+    <div class="spec-section">
+      <h3 class="spec-section-title">📊 ビール仕様の方向性</h3>
+      <div class="spec-grid">
+        <div class="spec-card">
+          <div class="spec-label">おすすめスタイル</div>
+          <div class="spec-value" id="r-style">—</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">アルコール度数（ABV）</div>
+          <div class="spec-value" id="r-abv">—</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">苦みの目安（IBU）</div>
+          <div class="spec-value" id="r-ibu">—</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">色の目安（SRM）</div>
+          <div class="spec-value" id="r-srm">—</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">ボディ感</div>
+          <div class="spec-value" id="r-body">—</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-label">炭酸感</div>
+          <div class="spec-value" id="r-carbonation">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flavor Profile -->
+    <div class="spec-section">
+      <h3 class="spec-section-title">👅 味わい・香りの方向性</h3>
+      <div class="flavor-grid">
+        <div class="flavor-card">
+          <div class="flavor-label">味わい</div>
+          <div class="flavor-value" id="r-taste">—</div>
+        </div>
+        <div class="flavor-card">
+          <div class="flavor-label">香り</div>
+          <div class="flavor-value" id="r-aroma">—</div>
+        </div>
+        <div class="flavor-card">
+          <div class="flavor-label">おすすめ副原料</div>
+          <div class="flavor-value" id="r-adjuncts">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Balance Chart -->
+    <div class="spec-section">
+      <h3 class="spec-section-title">⚖️ フレーバーバランスイメージ</h3>
+      <div class="balance-chart" id="balance-chart">
+        <div class="balance-item">
+          <div class="balance-label"><span class="balance-icon">🌿</span>苦み</div>
+          <div class="balance-bar-wrap"><div class="balance-bar balance-bar--bitter" id="bar-bitter"></div></div>
+          <div class="balance-val" id="val-bitter">—</div>
+        </div>
+        <div class="balance-item">
+          <div class="balance-label"><span class="balance-icon">🍑</span>甘み</div>
+          <div class="balance-bar-wrap"><div class="balance-bar balance-bar--sweet" id="bar-sweet"></div></div>
+          <div class="balance-val" id="val-sweet">—</div>
+        </div>
+        <div class="balance-item">
+          <div class="balance-label"><span class="balance-icon">🍋</span>酸み</div>
+          <div class="balance-bar-wrap"><div class="balance-bar balance-bar--sour" id="bar-sour"></div></div>
+          <div class="balance-val" id="val-sour">—</div>
+        </div>
+        <div class="balance-item">
+          <div class="balance-label"><span class="balance-icon">🌸</span>香り</div>
+          <div class="balance-bar-wrap"><div class="balance-bar balance-bar--aroma" id="bar-aroma"></div></div>
+          <div class="balance-val" id="val-aroma">—</div>
+        </div>
+        <div class="balance-item">
+          <div class="balance-label"><span class="balance-icon">🍺</span>コク</div>
+          <div class="balance-bar-wrap"><div class="balance-bar balance-bar--body" id="bar-body"></div></div>
+          <div class="balance-val" id="val-body">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Selling & Pairing -->
+    <div class="spec-section">
+      <h3 class="spec-section-title">🍽️ 販売・提供シーン</h3>
+      <div class="selling-grid">
+        <div class="selling-card">
+          <div class="selling-label">最適な提供シーン</div>
+          <div class="selling-value" id="r-scene">—</div>
+        </div>
+        <div class="selling-card">
+          <div class="selling-label">相性のよい料理</div>
+          <div class="selling-value" id="r-food">—</div>
+        </div>
+        <div class="selling-card">
+          <div class="selling-label">向いている販売スタイル</div>
+          <div class="selling-value" id="r-sales-style">—</div>
+        </div>
+        <div class="selling-card">
+          <div class="selling-label">季節・展開向き</div>
+          <div class="selling-value" id="r-seasonal">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Naming & Marketing -->
+    <div class="spec-section">
+      <h3 class="spec-section-title">💡 ネーミング・マーケティングヒント</h3>
+      <div class="marketing-block">
+        <div class="marketing-row">
+          <div class="marketing-label">ネーミング方向性</div>
+          <div class="marketing-value" id="r-naming">—</div>
+        </div>
+        <div class="marketing-row">
+          <div class="marketing-label">ネーミング例</div>
+          <div class="marketing-value naming-examples" id="r-naming-examples">—</div>
+        </div>
+        <div class="marketing-row">
+          <div class="marketing-label">SNS発信向きの訴求軸</div>
+          <div class="marketing-value" id="r-sns">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Staff & POP -->
+    <div class="spec-section">
+      <h3 class="spec-section-title">🗣️ スタッフ説明・POP文言</h3>
+      <div class="talk-blocks">
+        <div class="talk-block">
+          <div class="talk-title">スタッフ説明トーク</div>
+          <div class="talk-content" id="r-staff-talk">—</div>
+        </div>
+        <div class="talk-block">
+          <div class="talk-title">店頭POPに使える一言</div>
+          <div class="talk-content pop-text" id="r-pop-text">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reason -->
+    <div class="spec-section">
+      <h3 class="spec-section-title">🎯 この企画がハマる理由</h3>
+      <div class="reason-block" id="r-reason">—</div>
+    </div>
+
+    <!-- Recipe Hint -->
+    <div class="spec-section recipe-hint-section">
+      <h3 class="spec-section-title">🧪 試作方向性のたたき台（参考）</h3>
+      <p class="recipe-note">※ これは方向性の参考情報です。実際の試作レシピは商談後に詳細提案します。</p>
+      <div class="recipe-grid" id="r-recipe-grid">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <!-- Copy & Share -->
+    <div class="results-actions">
+      <button class="btn-copy" id="copy-btn" onclick="copyResults()">
+        📋 診断結果をコピーする
+      </button>
+      <a class="btn-line-share" id="line-share-btn" href="#" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#06C755"/><path d="M33 18.7C33 13.3 27.6 9 21 9S9 13.3 9 18.7c0 4.8 4.3 8.9 10.1 9.6.4.1.9.3 1 .6.1.3.1.7 0 1l-.2.9c0 .3-.2 1.1.9.6 1.2-.5 6.3-3.7 8.6-6.3C31.9 23.1 33 21 33 18.7z" fill="white"/></svg>
+        LINEで結果を送って相談する
+      </a>
+      <div class="copy-success hidden" id="copy-success">コピーしました！</div>
+    </div>
+
+    <!-- Inquiry CTA -->
+    <div class="inquiry-cta">
+      <div class="inquiry-cta-inner">
+        <h3>この診断結果を持って、<br>相談してみませんか？</h3>
+        <p>まだ発注は決めていなくてOKです。<br>この診断結果が相談のスタートになります。</p>
+        <div class="inquiry-cta-btns">
+          <button class="btn-primary btn-large" onclick="showInquiry()">
+            <span class="btn-icon">📩</span>
+            この診断結果で問い合わせる
+          </button>
+          <a class="btn-line-cta" id="inquiry-line-btn" href="https://lin.ee/vggIfFu" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#06C755"/><path d="M33 18.7C33 13.3 27.6 9 21 9S9 13.3 9 18.7c0 4.8 4.3 8.9 10.1 9.6.4.1.9.3 1 .6.1.3.1.7 0 1l-.2.9c0 .3-.2 1.1.9.6 1.2-.5 6.3-3.7 8.6-6.3C31.9 23.1 33 21 33 18.7z" fill="white"/></svg>
+            LINEで気軽に相談
+          </a>
+        </div>
+        <p class="inquiry-note">記入いただいた診断結果は自動でフォームに転記されます</p>
+      </div>
+    </div>
+
+    <!-- Sticky CTA (results page) -->
+    <div class="results-sticky-cta hidden" id="results-sticky-cta">
+      <button class="results-sticky-main" onclick="showInquiry()">📩 この結果で問い合わせる</button>
+      <a class="results-sticky-line" href="https://lin.ee/vggIfFu" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#06C755"/><path d="M33 18.7C33 13.3 27.6 9 21 9S9 13.3 9 18.7c0 4.8 4.3 8.9 10.1 9.6.4.1.9.3 1 .6.1.3.1.7 0 1l-.2.9c0 .3-.2 1.1.9.6 1.2-.5 6.3-3.7 8.6-6.3C31.9 23.1 33 21 33 18.7z" fill="white"/></svg>
+        LINE相談
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INQUIRY FORM ==================== -->
+<section class="inquiry-section hidden" id="inquiry">
+  <div class="section-inner">
+    <div class="inquiry-header">
+      <h2>お問い合わせ・ご相談</h2>
+      <p>診断結果を元に、より詳しい企画提案を行います。<br>まだ発注を決めていなくても大丈夫です。まずは相談から。</p>
+    </div>
+
+    <div class="inquiry-form-wrapper">
+      <div class="result-summary-box">
+        <div class="result-summary-title">📋 診断結果（自動反映済み）</div>
+        <div class="result-summary-content" id="inquiry-result-summary">
+          診断結果が自動で反映されます
+        </div>
+      </div>
+
+      <form id="inquiry-form" onsubmit="submitInquiry(event)">
+        <div class="form-section-title">基本情報</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">会社名・屋号 <span class="req">*</span></label>
+            <input type="text" name="company" id="fi-company" class="form-input" placeholder="例：〇〇株式会社、△△食堂" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">担当者名 <span class="req">*</span></label>
+            <input type="text" name="person" id="fi-person" class="form-input" placeholder="例：山田 太郎" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">メールアドレス <span class="req">*</span></label>
+            <input type="email" name="email" id="fi-email" class="form-input" placeholder="例：info@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">電話番号</label>
+            <input type="tel" name="phone" id="fi-phone" class="form-input" placeholder="例：03-1234-5678">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">店舗名（診断入力済みの場合は自動反映）</label>
+          <input type="text" name="store" id="fi-store" class="form-input" placeholder="例：〇〇食堂">
+        </div>
+
+        <div class="form-section-title">ご相談内容</div>
+
+        <div class="form-group">
+          <label class="form-label">オリジナルビールを作りたいと思った理由・背景</label>
+          <textarea name="reason" id="fi-reason" class="form-textarea" rows="3" placeholder="例：お店のコンセプトに合うビールがなかった、地元素材を活かした商品を作りたかった など"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">希望本数（目安）</label>
+            <select name="quantity" id="fi-quantity" class="form-select">
+              <option value="">選択してください</option>
+              <option value="150">150本（最小ロット）</option>
+              <option value="300">300本</option>
+              <option value="500">500本</option>
+              <option value="1000">1,000本</option>
+              <option value="1000+">1,000本以上</option>
+              <option value="unknown">未定</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">希望納期（目安）</label>
+            <select name="deadline" id="fi-deadline" class="form-select">
+              <option value="">選択してください</option>
+              <option value="asap">できるだけ早く</option>
+              <option value="1month">1ヶ月以内</option>
+              <option value="3months">3ヶ月以内</option>
+              <option value="6months">6ヶ月以内</option>
+              <option value="undecided">未定</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">使いたい素材・こだわりたい点（診断入力済みの場合は自動反映）</label>
+          <input type="text" name="materials" id="fi-materials" class="form-input" placeholder="例：ゆず、地元産のりんご、特定の素材NG など">
+        </div>
+
+        <!-- Hidden: diagnosis result & price range -->
+        <input type="hidden" name="diagnosis_result" id="fi-diagnosis-result">
+        <input type="hidden" name="price_range" id="fi-price-range">
+
+        <div class="form-group">
+          <label class="form-label">その他ご要望・ご質問</label>
+          <textarea name="notes" id="fi-notes" class="form-textarea" rows="4" placeholder="パッケージデザインについて、ラベルの世界観、価格感のご相談なども歓迎です。何でもお気軽にどうぞ。"></textarea>
+        </div>
+
+        <div class="form-consent">
+          <label class="consent-check">
+            <input type="checkbox" name="consent" required>
+            <span>個人情報の取り扱いに同意する</span>
+          </label>
+          <p class="consent-note">送信いただいた情報は、お問い合わせへの返答・企画提案のみに使用します。</p>
+        </div>
+
+        <div class="form-submit-area">
+          <div class="pre-submit-nudge">
+            <span class="nudge-icon">💬</span>
+            <p>まだ発注を決めていなくてもOKです。「方向性だけ聞きたい」「相見積もりを取りたい」でも歓迎しています。</p>
+          </div>
+          <button type="submit" class="btn-primary btn-large btn-submit">
+            <span class="btn-icon">📩</span>
+            診断結果を添えて相談する
+          </button>
+          <p class="submit-note">通常2営業日以内にご返信します</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== THANKS PAGE ==================== -->
+<section class="thanks-section hidden" id="thanks">
+  <div class="section-inner thanks-inner">
+    <div class="thanks-icon">🍺</div>
+    <h2>お問い合わせありがとうございます！</h2>
+    <p class="thanks-main">診断結果を添えてお問い合わせを受信しました。<br><strong>通常2営業日以内</strong>に担当（岡田）よりご連絡いたします。</p>
+    <div class="thanks-box">
+      <h3>次のステップについて</h3>
+      <ol class="thanks-steps">
+        <li>担当よりメールにてご連絡します</li>
+        <li>ご要望のヒアリング（オンラインor電話 約30分）</li>
+        <li>診断結果をベースにした企画書・見積もりをお送りします</li>
+        <li>内容にご納得いただけたら試作スタート（4〜8週間）</li>
+      </ol>
+    </div>
+    <div class="thanks-contact">
+      <p>3営業日経っても返信が届かない場合は、直接ご連絡ください。</p>
+      <div class="thanks-contact-links">
+        <a href="mailto:mail@nachubio.com">✉ mail@nachubio.com</a>
+        <a href="tel:09038899469">📞 090-3889-9469</a>
+      </div>
+    </div>
+    <p class="thanks-note">「まず話を聞くだけでも」歓迎しています。プレッシャーはありません。</p>
+    <button class="btn-secondary" onclick="resetToTop()">トップに戻る</button>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="faq" id="faq">
+  <div class="section-inner">
+    <div class="section-label">よくある質問</div>
+    <h2 class="section-title">気になること、<br>まとめてお答えします</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>最小ロットは何本？容量は？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>330ml瓶で150本が最小ロットの目安です。ロット数や容量はご要望に応じて相談可能です。まずはご希望をお聞かせください。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>ビールの知識がなくても相談できますか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>まったく問題ありません。「IPAって何？」という状態でも、お店のコンセプトや料理、客層をお伝えいただければ、こちらがビール的な言語に翻訳してご提案します。診断もそのための仕組みです。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>製造費用の目安を教えてください</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-price-table">
+            <div class="faq-price-row">
+              <span class="faq-price-lot">150本ロット</span>
+              <span class="faq-price-range">¥70,500</span>
+              <span class="faq-price-unit">単価 ¥470/本</span>
+            </div>
+            <div class="faq-price-row">
+              <span class="faq-price-lot">300本ロット</span>
+              <span class="faq-price-range">¥132,000</span>
+              <span class="faq-price-unit">単価 ¥440/本</span>
+            </div>
+            <div class="faq-price-row">
+              <span class="faq-price-lot">450本ロット</span>
+              <span class="faq-price-range">¥180,400</span>
+              <span class="faq-price-unit">単価 ¥410/本</span>
+            </div>
+          </div>
+          <p>販売価格を600〜800円帯に設定すれば、150本ロットでも十分な利益が出る構成にしやすいです。副原料の種類・仕入れ状況によって変動しますので、詳細はヒアリング後にお伝えします。費用感だけの確認でも歓迎しています。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>試作はどれくらいかかりますか？費用は？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>ヒアリング後、通常4〜8週間で試作品をご用意します。試作は<strong>35本・1本800円（税別）</strong>からご注文いただけます。本発注（150本〜）の前に実物で味を確認できる設計です。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>試作品が想像と違ったらどうなりますか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>発注確定後、弊社のレギュラービール6種類を無料でお送りしています。実際に飲んでいただき、「これより甘め」「この香りの方向で」「もう少し軽く」といったフィードバックをもとに、試作前に味の方向性を確定します。</p>
+          <p style="margin-top:10px">味を言葉で伝えるのは難しいですが、<strong>実物を「基準点」にすることで認識のズレを防ぎます</strong>。この仕組みにより、試作品が方向性から大きく外れることはほとんどありません。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>ラベルやパッケージデザインも相談できますか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>はい、ラベルデザイン・パッケージ・世界観のご相談も対応しています。ビールの味だけでなく「見せ方」まで一緒に考えることが、売れるオリジナルビール企画には大切です。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>診断結果は必ず実現できますか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>診断結果はあくまで方向性の提案です。実際には素材の入手状況・ロット・季節などによって調整が必要な場合があります。商談・試作を通じて、現実的な着地点をご一緒に探します。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>地元素材や特定の素材を使いたいのですが対応できますか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>地域素材を活かした企画は大歓迎です。素材の種類・入手方法によって対応の可否が変わる場合はありますが、まずはご希望をお伝えください。代替案のご提案もできます。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>賞味期限はどのくらいですか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>製造から6〜9ヶ月を目安としています。使用する副原料の種類によって変動します。詳細はレシピ確定後にお伝えします。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>保存方法を教えてください</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>冷蔵保存（10℃以下）を推奨しています。直射日光・高温多湿を避けてください。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>ラベルデザインはどこまで対応できますか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>デザインはお任せいただくことも、持ち込みも可能です。印刷費用の目安は<strong>白黒印刷なら無料、カラー印刷は1枚50円〜（別途お見積り）</strong>となっています。ご予算やブランドイメージに合わせてご相談ください。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>送料はどのくらいかかりますか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>35本あたり1,650円〜が目安です（地域によって異なります）。詳細はご注文本数・お届け先に応じてお見積りいたします。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          <span>発注を決めていなくても問い合わせしていいですか？</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">
+          <p>もちろんです。「まず費用感だけ知りたい」「方向性だけ確認したい」という段階のご相談が一番多いです。診断してみて「思っていたのと違った」でも大丈夫です。気軽にどうぞ。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FINAL CTA ==================== -->
+<section class="final-cta" id="final-cta">
+  <div class="final-cta-inner">
+    <div class="final-cta-content">
+      <div class="final-badge">まずは無料診断から</div>
+      <h2>お店の世界観を、<br>一杯のビールに。</h2>
+      <p>難しいことは考えなくて大丈夫。<br>診断に答えるだけで、あなたのお店に合うビール企画が見えてきます。</p>
+      <div class="final-actions">
+        <button class="btn-primary btn-large btn-white" onclick="startDiagnosis()">
+          <span class="btn-icon">🔍</span>
+          無料診断を始める（約5分）
+        </button>
+      </div>
+      <div class="final-facts">
+        <span>✓ 無料</span>
+        <span>✓ 約5分</span>
+        <span>✓ 知識不要</span>
+        <span>✓ 発注不要で相談OK</span>
+      </div>
+      <div class="final-direct">
+        <p>診断より先にまず話だけ聞きたい方は</p>
+        <div class="final-direct-links">
+          <a href="https://lin.ee/vggIfFu" target="_blank" rel="noopener" class="final-direct-link final-direct-line">
+            <svg width="14" height="14" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#06C755"/><path d="M33 18.7C33 13.3 27.6 9 21 9S9 13.3 9 18.7c0 4.8 4.3 8.9 10.1 9.6.4.1.9.3 1 .6.1.3.1.7 0 1l-.2.9c0 .3-.2 1.1.9.6 1.2-.5 6.3-3.7 8.6-6.3C31.9 23.1 33 21 33 18.7z" fill="white"/></svg>
+            LINEで気軽に相談
+          </a>
+          <a href="mailto:mail@nachubio.com" class="final-direct-link">✉ mail@nachubio.com</a>
+          <a href="tel:09038899469" class="final-direct-link">📞 090-3889-9469</a>
+        </div>
+        <p class="final-direct-note">HIROSHIMA NOH BREWERY（担当：岡田）</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <span class="logo-icon">🍺</span>
+      <span class="logo-text">Craft Beer OEM</span>
+    </div>
+    <p class="footer-tagline">お店の世界観を、一杯のビールに。</p>
+    <p class="footer-brand">HIROSHIMA NOH BREWERY（担当：岡田）</p>
+    <div class="footer-contact">
+      <a href="https://lin.ee/vggIfFu" target="_blank" rel="noopener" class="footer-line-link">
+        <svg width="13" height="13" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#06C755"/><path d="M33 18.7C33 13.3 27.6 9 21 9S9 13.3 9 18.7c0 4.8 4.3 8.9 10.1 9.6.4.1.9.3 1 .6.1.3.1.7 0 1l-.2.9c0 .3-.2 1.1.9.6 1.2-.5 6.3-3.7 8.6-6.3C31.9 23.1 33 21 33 18.7z" fill="white"/></svg>
+        LINE
+      </a>
+      <a href="mailto:mail@nachubio.com">✉ mail@nachubio.com</a>
+      <a href="tel:09038899469">📞 090-3889-9469</a>
+    </div>
+    <div class="footer-links">
+      <a href="#faq">よくある質問</a>
+      <a href="#" onclick="showInquiry(); return false;">お問い合わせ</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 Craft Beer OEM / HIROSHIMA NOH BREWERY. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
