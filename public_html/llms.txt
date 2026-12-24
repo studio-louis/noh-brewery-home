@@ -7,7 +7,7 @@
 ## 基本の情報
 
 - 名称: HIROSHIMA NOH BREWERY（広島農ブルワリー）。運営は株式会社なちゅbio
-- 所在地: 〒729-4205 広島県三次市吉舎町海田原917。尾道松江道 吉舎ICから車で4分、無料駐車場あり
+- 所在地: 〒729-4205 広島県三次市吉舎町海田原917-1。尾道松江道 吉舎ICから車で4分、無料駐車場あり
 - 営業時間: 火曜〜土曜 10:00〜17:00（日・月は休み）
 - 連絡先: mail@nachubio.com / 090-3889-9469
 - 受賞: ジャパン・グレートビア・アワーズ（主催: 日本地ビール協会）で金1・銀2・銅3。2023年 銀賞 Caramel Honey Stout、2024年 銅賞 CHA IPA、2025年 金賞 HASSAKU SAISON・銀賞 Pione Ale、2026年 銅賞 Hazy Pione・シャインマスカットエール
@@ -58,6 +58,6 @@ HIROSHIMA NOH BREWERY is a small farm brewery in Kisa, Miyoshi City, in the nort
 - Mochimugi GOLD: Golden ale, 5% ABV. Close to the beer you already know, and easy to come back to. Made with Waxy barley (Miyoshi), yuzu (Hiroshima).
 - Caramel Honey Stout: Stout, 6% ABV. It smells sweet and finishes dry. Made with Honey (Hiroshima), house-made caramel, cinnamon. Japan Great Beer Awards 2023, silver.
 
-- Address: 917 Kaidahara, Kisa-cho, Miyoshi, Hiroshima 729-4205, Japan. Open Tuesday to Saturday, 10:00-17:00
+- Address: 917-1 Kaidahara, Kisa-cho, Miyoshi, Hiroshima 729-4205, Japan. Open Tuesday to Saturday, 10:00-17:00
 - Bar: "HIROSHIMA NOH BEER Kocchantoko", a teppan izakaya in front of Miyoshi City Hall (2-8-11 Tokaichi-naka, Miyoshi)
 - [English homepage](https://hiroshima-noh-brewery.com/en/)

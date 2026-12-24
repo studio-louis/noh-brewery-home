@@ -24,6 +24,7 @@ if (live && CFG.ga && window.gtag) {
 document.addEventListener('click', e => {
   const a = e.target.closest('a'); if (!a) return;
   const cta = a.dataset.cta || 'link';
+  if (a.dataset.cta) ev('cta_click', {cta_id: cta});   /* the same event as on every other page of the site */
   if (a.dataset.ev) return ev(a.dataset.ev, {cta, link_url: a.href});
   if (a.hostname.endsWith('base.shop')) return ev('shop_click', {cta, link_url: a.href});
 });
@@ -81,7 +82,7 @@ const render = () => {
   const q = {bitter: fd.get('bitter') || 'low', aroma: fd.get('aroma') || 'fruit', food: fd.get('food') || 'cheese'};
   const ranked = BEERS.map(b => [score(b, q), b]).sort((x, y) => y[0] - x[0]);
   const best = ranked[0][1], second = ranked[1][1];
-  last = {result: best.id, ...q};
+  last = {name: best.name};
   const aw = best.aw ? `JGBA ${best.aw[0]} ${best.aw[1]}${T.sep}` : '';
   const off = Math.abs(best.b - target[q.bitter]) >= 2 ? `<p class="note">${T.off}</p>` : '';
   out.style.setProperty('--f', best.f); out.style.setProperty('--t', best.t);
@@ -100,13 +101,13 @@ const render = () => {
 };
 form.addEventListener('change', render);
 form.addEventListener('submit', e => e.preventDefault());
-/* finder_start: first answer; finder_complete: all three questions answered (a click on an already-chosen option counts) */
+/* same event names as the site's other beer finder: quiz_answer once per question, quiz_result when all three are answered (a click on an already-chosen option counts) */
 const touched = new Set();
 form.addEventListener('click', e => {
   const r = e.target.closest('input[type=radio]'); if (!r) return;
-  if (!touched.size) ev('finder_start', {question: r.name});
   const before = touched.size; touched.add(r.name);
-  if (before < 3 && touched.size === 3) setTimeout(() => ev('finder_complete', {...last}), 0);
+  if (touched.size > before) ev('quiz_answer', {q: touched.size, a: r.value});
+  if (before < 3 && touched.size === 3) setTimeout(() => ev('quiz_result', {beer: last.name}), 0);
 });
 render();
 
