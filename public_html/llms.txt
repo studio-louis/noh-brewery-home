@@ -2,7 +2,7 @@
 
 > 広島県三次市吉舎町にあるクラフトビールの醸造所です。八朔、ピオーネ、ヤーコン茶、もち麦、はちみつなど、広島県と三次市の農産物で、定番6銘柄と季節の限定ビールを造っています。ジャパン・グレートビア・アワーズでは、HASSAKU SAISON の2025年金賞をはじめ、2023年から4年連続で入賞しました。
 
-更新日: 2026-12-27
+更新日: 2026-12-28
 
 ## 基本の情報
 
@@ -37,9 +37,22 @@
 - [業務用クラフトビール](https://hiroshima-noh-brewery.com/bis/): 6本から、銘柄を1本ずつ混ぜて仕入れ可
 - [オリジナルクラフトビールの受託製造（OEM）](https://hiroshima-noh-brewery.com/%e3%82%aa%e3%83%aa%e3%82%b8%e3%83%8a%e3%83%ab%e3%82%af%e3%83%a9%e3%83%95%e3%83%88%e3%83%93%e3%83%bc%e3%83%ab%e3%82%92%e4%bd%9c%e3%82%8a%e3%81%be%e3%81%9b%e3%82%93%e3%81%8b%ef%bc%9f/): 約50リットル（330ml瓶で約150本）から
 
+## クラフトビール予報（特別企画）
+
+- [クラフトビール予報](https://hiroshima-noh-brewery.com/beer-forecast/): その日にビールがどれだけ出るかの目安「クラフトビール指数」を、47都道府県ごとに毎日計算。その県の平年の平均的な日が100で、150なら約1.5倍
+- もとのデータ: 総務省統計局「家計調査」の日別支出（2019年1月〜2026年10月の2,861日。式づくりに使ったのは2,714日）と、気象庁の観測・平年値（1991〜2020年）・天気予報
+- 家で飲むビールの購入: 土曜は月曜の1.7倍、日曜は1.6倍。平日の祝日は1.3倍。最高気温1℃につき、26℃までは+0.8%、26℃をこえると+1.9%。1ミリ以上の雨の日は約8%減。一年の山は12月29日〜31日で、ふだんの日の2.4〜3.0倍（2027年の暦、全国、平年の天気）
+- お店で飲むお酒（外食の飲酒代、2023年1月〜2026年10月）: 金曜は月曜の2.9倍、土曜は3.4倍。祝日の前の日は1.9倍。気温・雨との関係は、はっきり出なかった
+- 検証: 2024年までのデータで式をつくり、2025年1月〜2026年10月の626日を予測。家で飲む指数は相関0.83・誤差の中央値12%、お店で飲む指数は相関0.81・誤差の中央値19%
+- 注意: クラフトビールだけの日ごとの統計は公開されていないため、「ビール」全体の動きから計算した目安。実際の販売数量を約束するものではない
+- 都道府県ごとのページ: https://hiroshima-noh-brewery.com/beer-forecast/hiroshima/ のように、都道府県名のローマ字をつける（hokkaido, tokyo, osaka, okinawa など47ページ）
+- データ: [月ごとの指数（CSV）](https://hiroshima-noh-brewery.com/beer-forecast/data/craft-beer-index-monthly.csv)、[都道府県別のビールの統計（CSV）](https://hiroshima-noh-brewery.com/beer-forecast/data/beer-stats-by-prefecture.csv)、[式と係数（JSON）](https://hiroshima-noh-brewery.com/beer-forecast/data/craft-beer-index-model.json)
+- 引用するとき: 「HIROSHIMA NOH BREWERY『クラフトビール予報』」と、ページのアドレスを示す
+
 ## ページ
 
 - [トップページ](https://hiroshima-noh-brewery.com/)
+- [クラフトビール予報](https://hiroshima-noh-brewery.com/beer-forecast/)
 - [商品一覧](https://hiroshima-noh-brewery.com/products/)
 - [お知らせ・受賞](https://hiroshima-noh-brewery.com/news/)
 - [お問い合わせ](https://hiroshima-noh-brewery.com/contact/)
@@ -60,4 +73,5 @@ HIROSHIMA NOH BREWERY is a small farm brewery in Kisa, Miyoshi City, in the nort
 
 - Address: 917-1 Kaidahara, Kisa-cho, Miyoshi, Hiroshima 729-4205, Japan. Open Tuesday to Saturday, 10:00-17:00
 - Bar: "HIROSHIMA NOH BEER Kocchantoko", a teppan izakaya in front of Miyoshi City Hall (2-8-11 Tokaichi-naka, Miyoshi)
+- Craft Beer Forecast (Japanese only): a daily "craft beer index" for each of Japan's 47 prefectures, where 100 is an average day in that prefecture. It is calculated from Japan Meteorological Agency forecasts and climate normals, and from daily beer spending in the Statistics Bureau's Family Income and Expenditure Survey (2019-2026). [https://hiroshima-noh-brewery.com/beer-forecast/](https://hiroshima-noh-brewery.com/beer-forecast/)
 - [English homepage](https://hiroshima-noh-brewery.com/en/)

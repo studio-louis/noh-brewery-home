@@ -33,7 +33,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 /* year-end lines show and hide by themselves; called right after the top notice, so nothing jumps */
 function yearEnd(){var n=Date.now();document.querySelectorAll('[data-until]').forEach(function(e){if(n>=Date.parse(e.dataset.until))e.remove();else e.hidden=!!e.dataset.from&&n<Date.parse(e.dataset.from);});}</script>
-<link rel="stylesheet" href="/noh-home/1/site-0168b6a1.css">
+<link rel="stylesheet" href="/noh-home/1/site-0168b6a1.css"><!-- beer-forecast:font --><style>@font-face{font-family:'Noto Sans JP';src:url(/beer-forecast/font/top-sans-4eb7e13a.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+4E88,U+4F01,U+5E81,U+5E9C,U+6307,U+67FB,U+753B,U+7701,U+7B97,U+7DCF,U+8ABF,U+8C61,U+9031,U+90FD}@font-face{font-family:'Noto Serif JP';src:url(/beer-forecast/font/top-serif-4a35ea80.woff2) format('woff2');font-weight:300 600;font-display:swap;unicode-range:U+4E88,U+5831}</style><!-- /beer-forecast:font -->
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
@@ -41,14 +41,14 @@ function yearEnd(){var n=Date.now();document.querySelectorAll('[data-until]').fo
 <header class="top">
   <a class="logo" href="#main">HIROSHIMA NOH BREWERY</a>
   <nav class="nav" aria-label="メニュー">
-    <a href="#beers">ビール</a><a href="#finder">選び方</a><a href="#gift">ギフト</a><a href="#limited">限定</a><a href="#story">畑と醸造所</a><a href="#business">お店・法人の方へ</a><a href="/en/" lang="en" hreflang="en">EN</a>
+    <a href="#beers">ビール</a><a href="#finder">選び方</a><a href="#gift">ギフト</a><a href="#limited">限定</a><a href="#story">畑と醸造所</a><a href="#business">お店・法人の方へ</a><!-- beer-forecast:nav --><a href="/beer-forecast/" data-cta="nav-forecast">予報</a><!-- /beer-forecast:nav --><a href="/en/" lang="en" hreflang="en">EN</a>
   </nav>
   <a class="shop" href="https://nohbrewery.base.shop/" data-cta="header"><span class="lg">オンライン</span>ショップ</a>
   <details class="menu">
     <summary aria-label="メニュー"></summary>
     <nav aria-label="メニュー（スマートフォン）">
       <a href="#beers"><small>OUR BEERS</small>定番の六本</a><a href="#finder"><small>FIND YOUR BEER</small>三つの問いで選ぶ</a><a href="#gift"><small>GIFT</small>ギフト・セット</a>
-      <a href="#limited"><small>LIMITED</small>限定醸造</a><a href="#story"><small>WHY NOH</small>畑と醸造所</a><a href="#business"><small>FOR BUSINESS</small>お店・法人の方へ</a><a href="#faq"><small>Q&amp;A</small>よくある質問</a>
+      <a href="#limited"><small>LIMITED</small>限定醸造</a><a href="#story"><small>WHY NOH</small>畑と醸造所</a><a href="#business"><small>FOR BUSINESS</small>お店・法人の方へ</a><a href="#faq"><small>Q&amp;A</small>よくある質問</a><!-- beer-forecast:menu --><a href="/beer-forecast/" data-cta="menu-forecast"><small>FORECAST</small>クラフトビール予報</a><!-- /beer-forecast:menu -->
       <a href="https://nohbrewery.base.shop/" data-cta="menu"><small>ONLINE SHOP</small>オンラインショップ</a><a href="/en/" lang="en" hreflang="en"><small>LANGUAGE</small>English</a>
     </nav>
   </details>
@@ -378,7 +378,15 @@ function yearEnd(){var n=Date.now();document.querySelectorAll('[data-until]').fo
   </div>
 </section>
 
-<section class="faq" id="faq" aria-labelledby="h-faq">
+<!-- beer-forecast:block --><section id="forecast" aria-labelledby="h-forecast" style="padding:clamp(72px,9vw,124px) 0;border-top:1px solid var(--hair)">
+  <div class="wrap" style="display:grid;gap:20px;justify-items:start">
+    <p style="margin:0;font-size:13px;letter-spacing:.2em;color:var(--sub)">特別企画</p>
+    <h2 id="h-forecast" style="margin:0;font-weight:600;font-size:clamp(30px,4.2vw,48px);line-height:1.45;letter-spacing:.14em"><span class="ib">クラフトビール</span><span class="ib">予報</span></h2>
+    <p style="margin:0;max-width:33em;line-height:2.05"><span class="ib">その日、ビールがどれだけ出るか。</span><span class="ib">気象庁の予報と、</span><span class="ib">総務省「家計調査」の</span><span class="ib">2,861日分から計算した</span><span class="ib">「クラフトビール指数」を、</span><span class="ib">47都道府県ごとに。</span><span class="ib">きょう・1週間・12か月先まで、</span><span class="ib">毎日見られます。</span></p>
+    <a class="btn" href="/beer-forecast/" data-cta="forecast">きょうの指数を見る</a>
+  </div>
+</section>
+<!-- /beer-forecast:block --><section class="faq" id="faq" aria-labelledby="h-faq">
   <div class="wrap faq-grid">
     <h2 class="v" id="h-faq">よくある質問</h2>
     <div class="faq-list">
@@ -440,7 +448,7 @@ function yearEnd(){var n=Date.now();document.querySelectorAll('[data-until]').fo
           <li><a href="https://hiroshima-noh-brewery.com/news/">お知らせ・受賞</a></li>
           <li><a href="https://hiroshima-noh-brewery.com/1-2/">ビールづくりのこだわり</a></li>
           <li><a href="https://hiroshima-noh-brewery.com/applebeer/">りんごのコラボビール</a></li>
-          <li><a href="https://hiroshima-noh-brewery.com/beer-game/">遊べる「ビール工房」</a></li></ul></div>
+          <li><a href="https://hiroshima-noh-brewery.com/beer-game/">遊べる「ビール工房」</a></li><!-- beer-forecast:foot --><li><a href="/beer-forecast/" data-cta="footer-forecast">クラフトビール予報</a></li><!-- /beer-forecast:foot --></ul></div>
         <div><p class="fh">お店・法人の方</p><ul>
           <li><a href="https://hiroshima-noh-brewery.com/bis/" data-ev="b2b_contact_click" data-cta="footer-bis">業務用の仕入れ</a></li>
           <li><a href="https://hiroshima-noh-brewery.com/%e3%82%aa%e3%83%aa%e3%82%b8%e3%83%8a%e3%83%ab%e3%82%af%e3%83%a9%e3%83%95%e3%83%88%e3%83%93%e3%83%bc%e3%83%ab%e3%82%92%e4%bd%9c%e3%82%8a%e3%81%be%e3%81%9b%e3%82%93%e3%81%8b%ef%bc%9f/" data-ev="b2b_contact_click" data-cta="footer-oem">オリジナルビールの製造</a></li>
