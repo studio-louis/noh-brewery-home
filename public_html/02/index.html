@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>いちばんは、どれでしたか｜NOH TASTING COLLECTION 02</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="リーフレット「NOH TASTING COLLECTION 02」のつづき。いちばん好きだった1本を選ぶと、もう一度たのむ道と、次に合う1本をご案内します。">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#F7F4EC">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="いちばんは、どれでしたか。">
+<meta property="og:description" content="HIROSHIMA NOH BREWERY｜NOH TASTING COLLECTION 02">
+<meta property="og:image" content="https://hiroshima-noh-brewery.com/noh-home/1/img/og.jpg">
+<link rel="preload" href="1/font/mincho.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"NOH Mincho";src:url(1/font/mincho.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"NOH Maru";src:url(1/font/maru.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"NOH Maru";src:url(1/font/maru-b.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"NOH Num";src:url(1/font/num.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--paper:#F7F4EC;--ink:#2B2A26;--sub:#5F5B52;--green:#2C5F2D;--deep:#1F4520;--pale:#E9EEDB;--line:#D3CDBC;--gold:#8A6A1C;
+--mincho:"NOH Mincho","Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--maru:"NOH Maru","Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;--num:"NOH Num","Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 var(--maru);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--mincho);font-weight:400;margin:0;letter-spacing:.03em;text-wrap:balance}
+h2{font-size:clamp(25px,6.6vw,34px);line-height:1.45}
+p{margin:0}p,li,summary,h2,.btn{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}a{color:var(--green)}img{display:block;max-width:100%;height:auto}
+.in{max-width:640px;margin:0 auto;padding:0 22px}
+.sec{padding:60px 0}
+.ib{display:inline-block}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 20px;border-radius:8px;background:var(--green);color:#fff;font-weight:700;font-size:16.5px;line-height:1.4;text-decoration:none;text-align:center;border:1px solid var(--green)}
+.btn::after{content:"";width:8px;height:8px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg);flex:none}
+.btn.line{background:transparent;color:var(--green)}
+.btn:hover{background:var(--deep);border-color:var(--deep);color:#fff}
+.more{display:inline-block;padding:10px 0;font-size:15px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;padding:22px 0 0;overflow:clip}
+.hero .branch{position:absolute;top:-30px;right:-34px;width:min(49vw,290px);pointer-events:none}
+.mast{font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--green);line-height:1.6}
+.mast b{display:block;font:400 54px/1 var(--num);letter-spacing:0;margin-top:4px}
+h1{font-size:clamp(31px,8.5vw,48px);line-height:1.4;margin-top:34px;position:relative}
+.lead{margin-top:14px;color:var(--sub);position:relative}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 6px;margin-top:20px;padding:0;list-style:none}
+.pick button{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:12px 2px 8px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pick{--h:clamp(146px,38.5vw,214px)}
+.pick img{height:var(--h);width:auto;transition:opacity .35s}
+.pick i{font:400 23px/1 var(--num);color:var(--green);margin-top:18px}
+.pick span{font-size:13.5px;font-weight:700;line-height:1.45;margin-top:5px;text-align:center;word-break:keep-all}
+.pick svg{position:absolute;top:-2px;left:50%;width:104px;height:calc(var(--h) + 30px);max-width:100%;transform:translateX(-50%);overflow:visible;opacity:0;pointer-events:none}
+.pick path{fill:none;stroke:var(--green);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+.pick button[aria-pressed=true] svg{opacity:1}
+.pick button[aria-pressed=true] path{stroke-dashoffset:0;animation:maru .7s ease-out}
+.pick.on button[aria-pressed=false] img{opacity:.42}
+@keyframes maru{from{stroke-dashoffset:1}}
+@media(min-width:760px){.hero .in{max-width:980px}.hero h1{margin-top:44px}.pick{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:34px}.hero .branch{width:min(30vw,276px);top:-14px;right:max(0px,calc(50vw - 560px))}}
+</style>
+<header class="hero">
+  <img class="branch" src="1/img/branch.webp" width="820" height="986" alt="" fetchpriority="high">
+  <div class="in">
+    <p class="mast">NOH TASTING COLLECTION<b>02</b></p>
+    <h1>いちばんは、<br>どれでしたか。</h1>
+    <p class="lead">好きだった<wbr>瓶を、<wbr>ひとつ<wbr>選んでください。</p>
+    <ul class="pick" id="pick">
+      <li><button type="button" data-b="gold" aria-pressed="false"><svg viewBox="0 0 118 230" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M73 7C37 1 9 40 7 104c-2 68 18 118 53 119 37 1 53-50 52-117C111 42 92 4 54 9"/></svg><img src="1/img/b-gold.webp" width="165" height="560" alt=""><i>01</i><span>もち麦<wbr>ゴールド</span></button></li>
+      <li><button type="button" data-b="hassaku" aria-pressed="false"><svg viewBox="0 0 118 230" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M70 6C35 3 8 44 6 108c-2 66 20 115 55 115 36 0 52-52 51-118C111 40 90 3 50 10"/></svg><img src="1/img/b-hassaku.webp" width="161" height="560" alt=""><i>02</i><span>ハッサク<wbr>セゾン</span></button></li>
+      <li><button type="button" data-b="hazy" aria-pressed="false"><svg viewBox="0 0 118 230" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M75 8C38 0 10 38 7 102c-3 70 17 120 52 121 38 1 54-48 53-115C111 44 94 5 56 8"/></svg><img src="1/img/b-hazy.webp" width="161" height="560" alt=""><i>03</i><span>ヘイジー<wbr>ピオーネ</span></button></li>
+      <li><button type="button" data-b="pione" aria-pressed="false"><svg viewBox="0 0 118 230" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M71 7C36 2 8 42 7 106c-1 67 19 117 54 117 36 0 52-51 51-117C111 41 91 4 52 9"/></svg><img src="1/img/b-pione.webp" width="162" height="560" alt=""><i>04</i><span>ピオーネ<wbr>エール</span></button></li>
+      <li><button type="button" data-b="cha" aria-pressed="false"><svg viewBox="0 0 118 230" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M74 6C39 2 9 41 6 105c-2 69 18 118 54 118 37 0 53-49 52-116C111 43 93 4 53 10"/></svg><img src="1/img/b-cha.webp" width="160" height="560" alt=""><i>05</i><span>チャIPA</span></button></li>
+      <li><button type="button" data-b="stout" aria-pressed="false"><svg viewBox="0 0 118 230" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M72 8C37 1 9 43 7 107c-2 66 19 116 54 116 36 0 52-50 51-116C111 42 92 5 51 9"/></svg><img src="1/img/b-stout.webp" width="161" height="560" alt=""><i>06</i><span>カラメル<wbr>ハニー<wbr>スタウト</span></button></li>
+    </ul>
+    <noscript><p class="lead"><a href="https://nohbrewery.base.shop/">オンラインショップで、<wbr>同じ<wbr>1本を<wbr>見る</a></p></noscript>
+  </div>
+</header>
+
+<style>
+.res{scroll-margin:14px}
+.res[hidden]{display:none}
+.card{margin-top:26px;background:var(--pale);border-radius:10px;padding:26px 22px 24px}
+.card .k{font-family:var(--mincho);font-size:17px;color:var(--green)}
+.card h2{font-family:var(--maru);font-weight:700;font-size:clamp(23px,6.4vw,30px);letter-spacing:.02em;line-height:1.3;margin-top:4px}
+.card .jp{font-size:14px;color:var(--sub);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:4px}
+.aw{border:1px solid;border-radius:99px;padding:1px 12px;background:#fff;font-size:13px;color:#5B6067}
+.aw.g{background:var(--gold);border-color:var(--gold);color:#fff}.aw.b{color:#8C5A2E}
+.card .one{font-family:var(--mincho);font-size:19px;line-height:1.6;margin-top:14px}
+.sc{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 10px;max-width:330px;margin:12px 0 22px;padding:0;list-style:none;font-size:13.5px;line-height:1.6;color:var(--sub)}
+.sc b{display:block;font-weight:400;font-size:15px;letter-spacing:.05em;color:var(--ink)}
+.card .btn+.btn{margin-top:10px}
+.card .btn small{font-size:13px;font-weight:400;border:1px solid currentColor;border-radius:99px;padding:0 9px}
+.price{margin-top:12px;font-size:14.5px;line-height:1.7}
+.nx{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 18px;align-items:center;margin-top:22px;padding-top:22px;border-top:1px solid #CBD3B6}
+.nx img{height:150px;width:auto}
+.nx .k{font-size:16px}
+.nx strong{display:block;font-size:18px;line-height:1.4;margin-top:2px}
+.nx p{font-size:15px;line-height:1.7}
+.cnt{margin-top:12px;font-size:13.5px;color:var(--sub);line-height:1.7}
+@media(min-width:760px){.res .in{max-width:980px}.card{display:grid;grid-template-columns:1.25fr 1fr;gap:0 44px;padding:34px 40px}.nx{border-top:0;border-left:1px solid #CBD3B6;margin:0;padding:0 0 0 40px}}
+</style>
+<section class="res" id="res" aria-live="polite" hidden><div class="in"><div class="card" id="card"></div>
+<p class="cnt">どの<wbr>瓶が<wbr>いちばんに<wbr>選ばれたかは、<wbr>数だけを<wbr>見て、<wbr>これからの<wbr>ビールづくりの<wbr>参考に<wbr>します。</p></div></section>
+
+<style>
+.set .g{display:grid;gap:26px}
+.set figure{margin:0;display:flex;align-items:flex-end;justify-content:center;gap:0;border-bottom:1px solid var(--line)}
+.set figure img{height:clamp(128px,35vw,190px);width:auto}
+.set figure img+img{margin-left:clamp(5px,2vw,14px)}
+.set p{margin-top:14px}.set .btn{margin-top:22px}
+.set .n{font-size:14.5px;color:var(--sub);text-align:center;margin-top:10px}
+.gift{margin-top:26px;padding:18px 0 0;border-top:1px solid var(--line)}
+.gift p{margin:0}
+</style>
+<section class="sec set"><div class="in">
+  <div class="g">
+    <figure aria-label="定番6種の瓶"><img src="1/img/b-gold.webp" width="165" height="560" alt="Mochimugi GOLD" loading="lazy"><img src="1/img/b-hassaku.webp" width="161" height="560" alt="HASSAKU SAISON" loading="lazy"><img src="1/img/b-hazy.webp" width="161" height="560" alt="Hazy Pione" loading="lazy"><img src="1/img/b-pione.webp" width="162" height="560" alt="Pione Ale" loading="lazy"><img src="1/img/b-cha.webp" width="160" height="560" alt="CHA IPA" loading="lazy"><img src="1/img/b-stout.webp" width="161" height="560" alt="Caramel Honey Stout" loading="lazy"></figure>
+    <div>
+      <h2>まだの<wbr>銘柄も、<wbr>贈りものも。</h2>
+      <p>定番6種を<wbr>1本ずつ、<wbr>ギフト箱に。<wbr>うち5種は、<wbr>ジャパン・グレートビア・アワーズの<wbr>受賞ビールです。</p>
+      <p>のし・包装・カードは<wbr>無料です。</p>
+      <a class="btn" data-cta="set6" href="https://nohbrewery.base.shop/items/68802864">飲み比べ6本セットを見る</a>
+      <p class="n">1か<wbr>所へ<wbr>2箱なら、<wbr>送料無料です。</p>
+    </div>
+  </div>
+  <div class="gift"><p>ビールが<wbr>苦手な<wbr>方への<wbr>贈りものには</p><a class="more" data-cta="fruit6" href="https://nohbrewery.base.shop/items/170959884">果物のビール6本セット（送料無料）</a></div>
+</div></section>
+
+<style>
+.sub{background:var(--pale)}
+.sub p{margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.sub .n{font-size:14.5px;color:var(--sub);text-align:center;margin-top:10px}
+</style>
+<section class="sec sub"><div class="in">
+  <h2>毎月と<wbr>どく、<wbr>定期便。</h2>
+  <p>定番に、<wbr>その<wbr>季節の<wbr>限定ビールを<wbr>1種。<wbr>冷蔵便で、<wbr>毎月<wbr>お届けします。</p>
+  <div class="two"><a class="btn line" data-cta="sub3" href="https://nohbrewery.base.shop/items/75213581">毎月3本</a><a class="btn line" data-cta="sub6" href="https://nohbrewery.base.shop/items/75213656">毎月6本</a></div>
+  <p class="n">送料は<wbr>別です。</p>
+</div></section>
+
+<style>
+.li{background:var(--green);color:#F7F4EC}
+.li p{margin-top:14px}
+.li .btn{background:#F7F4EC;border-color:#F7F4EC;color:var(--green);margin-top:24px}
+.li .btn:hover{background:#fff;color:var(--deep)}
+</style>
+<section class="sec li"><div class="in">
+  <h2>限定ビールは、<wbr>公式LINEで<wbr>先に。</h2>
+  <p>素材が<wbr>届いてから、<wbr>レシピを<wbr>考えます。<wbr>4年で<wbr>造ってきた<wbr>ビールは、<wbr>80種類以上。<wbr>新しい<wbr>限定ビールが<wbr>できたら、<wbr>公式LINEで<wbr>先に<wbr>お知らせします。</p>
+  <a class="btn" data-cta="line" data-ev="line_click" href="https://page.line.me/518ubham">LINEで友だちになる</a>
+</div></section>
+
+<style>
+.shop p{margin-top:12px}.shop .btn{margin-top:22px}
+</style>
+<section class="sec shop"><div class="in">
+  <h2>近くで<wbr>買う、<wbr>飲む。</h2>
+  <p>買える<wbr>お店と、<wbr>飲める<wbr>お店を<wbr>地図に<wbr>まとめています。</p>
+  <a class="btn line" data-cta="map" data-ev="map_click" href="https://maps.app.goo.gl/irvydfLqrAXoKjjy8">取扱店マップを開く</a>
+  <a class="more" data-cta="eatbuy" href="https://hiroshima-noh-brewery.com/eatbuy/">お店の一覧で見る</a>
+</div></section>
+
+<style>
+.faq{padding-top:0}
+.faq h2{font-size:22px;margin-bottom:10px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 34px 16px 0;font-weight:700;line-height:1.6;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:24px;width:9px;height:9px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg);top:29px}
+details p{padding:0 0 18px;font-size:15.5px}
+details a{display:inline-block;padding:9px 0}
+</style>
+<section class="sec faq"><div class="in">
+  <h2>よく<wbr>ある<wbr>ご質問</h2>
+  <details><summary>送料は<wbr>いくらですか</summary><p>1か<wbr>所への<wbr>お届けで<wbr>7,000円<wbr>（税込）<wbr>以上なら、<wbr>国内は<wbr>送料無料です。<wbr>それより<wbr>少ない<wbr>ときは、<wbr>地域ごとの<wbr>送料が<wbr>かかります。<wbr>金額は<wbr>商品ページで<wbr>ご覧いただけます。</p></details>
+  <details><summary>届いたら、<wbr>どう<wbr>保存すればいいですか</summary><p>すべて<wbr>要冷蔵です。<wbr>届いたら<wbr>冷蔵庫へ、<wbr>瓶は<wbr>立てて<wbr>置いてください。<wbr>賞味期限は、<wbr>瓶の<wbr>ラベルに<wbr>書いてあります。</p></details>
+  <details><summary>ラベルの<wbr>「発泡酒」は、<wbr>ビールと<wbr>ちがうのですか</summary><p>果実や<wbr>お茶などの<wbr>副原料を<wbr>しっかり<wbr>使っている<wbr>ため、<wbr>酒税法上の<wbr>区分が<wbr>「発泡酒」に<wbr>なります。<wbr>麦芽と<wbr>ホップで<wbr>つくる、<wbr>クラフトビールです。</p></details>
+  <details><summary>注文の<wbr>しかたが<wbr>分からない<wbr>ときは</summary><p>お電話か<wbr>メールで、<wbr>お気軽に<wbr>どうぞ。<br><a href="tel:09038899469">090-3889-9469</a>（火〜土 10:00〜17:00）<br><a href="mailto:mail@nachubio.com">mail@nachubio.com</a></p></details>
+</div></section>
+
+<style>
+.end{padding:10px 0 0;text-align:center}
+.end img.p{width:84px;height:84px;margin:0 auto}
+.end .w{font-family:var(--mincho);font-size:20px;line-height:1.8;margin-top:16px}
+.end .s{font-size:14px;color:var(--sub);margin-top:10px;line-height:1.6}
+.end .s a{display:inline-block;padding:12px 3px}
+.end .s b{display:block;font:400 18px/1.6 var(--mincho);color:var(--ink);letter-spacing:.06em}
+.sea{width:100%;max-width:none;margin-top:6px;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+footer{background:var(--deep);color:#EDEFE2;padding:34px 0 48px;font-size:14px;line-height:1.8}
+footer .law{font-size:16.5px;color:#fff}
+footer a{color:#DDE6C4}
+footer nav{display:flex;flex-wrap:wrap;gap:2px 20px;margin:16px 0}footer nav a{padding:10px 0}
+</style>
+<section class="end"><div class="in">
+  <img class="p" src="1/img/okada.webp" width="240" height="240" alt="仕込みをする醸造長の岡田" loading="lazy">
+  <p class="w">また<wbr>一杯、<wbr>ご一緒できますように。</p>
+  <p class="s">HIROSHIMA NOH BREWERY 醸造長<b>岡田 アントニールイス</b></p>
+  <p class="s">ご感想は、<a data-cta="review" href="https://search.google.com/local/writereview?placeid=ChIJ8-5tudfpUDUR3F5skGHe_Pc">Googleの<wbr>クチコミ</a>か<a data-cta="instagram" href="https://www.instagram.com/hiroshimanohbrewery/">Instagram</a>へ。</p>
+</div><img class="sea" src="1/img/sea.webp" width="1200" height="675" alt="" loading="lazy"></section>
+<footer><div class="in">
+  <p class="law">20歳未満の<wbr>飲酒は、<wbr>法律で<wbr>禁止されています。</p>
+  <p>飲酒運転は<wbr>法律で<wbr>禁止されています。<wbr>妊娠中・授乳期の<wbr>飲酒は、<wbr>胎児・乳児の<wbr>発育に<wbr>悪影響を<wbr>与える<wbr>おそれが<wbr>あります。</p>
+  <nav aria-label="リンク"><a href="https://hiroshima-noh-brewery.com/">公式サイト</a><a data-cta="shop" href="https://nohbrewery.base.shop/">オンラインショップ</a><a href="https://nohbrewery.base.shop/law">特定商取引法に基づく表記</a></nav>
+  <p>株式会社なちゅbio / HIROSHIMA NOH BREWERY<br>広島県三次市吉舎町海田原917-1<br>mail@nachubio.com / 090-3889-9469</p>
+  <p style="margin-top:14px">この<wbr>ページでは、<wbr>利用状況を<wbr>知る<wbr>ために<wbr> Google アナリティクスを<wbr>使っています。<wbr>個人を<wbr>特定しない<wbr>形で<wbr>集めています。<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleに<wbr>よる<wbr>データの<wbr>使い方</a>・<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">計測を<wbr>止める<wbr>方法</a></p>
+</div></footer>
+
+<script>
+{
+/* 6種のデータ。味の数字・ひとこと・受賞は公式サイトと同じ。直すときは公式サイトといっしょに直す */
+const S='https://nohbrewery.base.shop/items/';
+const B={
+ gold:{en:'Mochimugi GOLD',jp:'もち麦ゴールド',one:'いつ<wbr>もの<wbr>ビールに<wbr>近い、<wbr>飽きない味。',t:[2,2,3],buy:S+'147321425',six:S+'68802661',next:'hassaku',why:'ゆずから、<wbr>八朔へ。<wbr>香りを<wbr>もう<wbr>一段。'},
+ hassaku:{en:'HASSAKU SAISON',jp:'ハッサクセゾン',aw:['g','金賞 2025'],one:'八朔の<wbr>香りに、<wbr>山椒の<wbr>余韻。',t:[3,4,4],buy:S+'147320402',six:S+'100351136',free:1,next:'gold',why:'八朔から、<wbr>ゆずへ。<wbr>もっと<wbr>軽い<wbr>1本です。'},
+ hazy:{en:'Hazy Pione',jp:'ヘイジーピオーネ',aw:['b','銅賞 2026'],one:'ぶどうが<wbr>香る、<wbr>やわらかな<wbr>濁り。',t:[1,4,5],buy:S+'147331583',six:S+'71211112',next:'pione',why:'同じ<wbr>ピオーネの、<wbr>もう<wbr>ひとつの<wbr>顔。<wbr>ワインのような<wbr>コクです。'},
+ pione:{en:'Pione Ale',jp:'ピオーネエール',aw:['s','銀賞 2025'],one:'ワインのような<wbr>コク。<wbr>苦みは<wbr>控えめ。',t:[1,3,4],buy:S+'147321001',six:S+'68802684',next:'hazy',why:'同じ<wbr>ピオーネを、<wbr>もっと<wbr>華やかな<wbr>香りで。'},
+ cha:{en:'CHA IPA',jp:'チャIPA',aw:['b','銅賞 2024'],one:'お茶の<wbr>香ばしさと<wbr>ホップ。<wbr>後味は<wbr>軽い。',t:[3,2,4],buy:S+'133490396',six:S+'68802007',next:'stout',why:'香ばしさつながり。<wbr>こちらは<wbr>深い<wbr>コクの<wbr>黒です。'},
+ stout:{en:'Caramel Honey Stout',jp:'カラメルハニースタウト',aw:['s','銀賞 2023'],one:'甘そうで、<wbr>意外と<wbr>ドライな黒。',t:[4,5,4],buy:S+'147330966',six:S+'68802671',next:'cha',why:'香ばしさつながり。<wbr>後味の<wbr>軽い<wbr>1本です。'}
+};
+const price=Date.now()>=Date.parse('2027-02-01T00:00:00+09:00')?'690':'660';   /* 2027年2月1日から690円 */
+const live=/(^|\.)hiroshima-noh-brewery\.com$/.test(location.hostname);
+const GA='GT-TBWW5R4';
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+const ev=(n,p)=>{if(live)gtag('event',n,p||{})};
+if(live){gtag('js',new Date());gtag('config',GA);addEventListener('load',()=>{const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s)},{once:true})}
+/* BASEへのリンクに「リーフレット02から」の印を付ける */
+const tag=root=>root.querySelectorAll('a[href*="base.shop"]:not([href$="/law"])').forEach(a=>{const u=new URL(a.href);if(u.searchParams.has('utm_source'))return;u.searchParams.set('utm_source','leaflet02');u.searchParams.set('utm_medium','print');u.searchParams.set('utm_campaign','tasting02');u.searchParams.set('utm_content',a.dataset.cta||'link');a.href=u.href});
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const c=a.dataset.cta||'link';if(a.dataset.cta)ev('cta_click',{cta_id:'t02-'+c});if(a.dataset.ev)ev(a.dataset.ev,{cta:'t02-'+c});else if(/base\.shop$/.test(a.hostname))ev('shop_click',{cta:'t02-'+c})});
+const dots=n=>'●'.repeat(n)+'○'.repeat(5-n);
+const list=document.getElementById('pick'),res=document.getElementById('res'),card=document.getElementById('card');
+const show=id=>{
+  const b=B[id],n=B[b.next];
+  card.innerHTML=`<div><p class="k">あなたのいちばんは、</p><h2>${b.en}</h2><p class="jp">${b.jp}${b.aw?`<span class="aw ${b.aw[0]}">${b.aw[1]}</span>`:''}</p><p class="one">${b.one}</p>
+  <ul class="sc">${['苦み','コク','香り'].map((k,i)=>`<li>${k}<b aria-label="5段階の${b.t[i]}">${dots(b.t[i])}</b></li>`).join('')}</ul>
+  <a class="btn" data-cta="six-${id}" href="${b.six}">もう一度、6本で${b.free?'<small>送料無料</small>':''}</a>
+  <a class="btn line" data-cta="again-${id}" href="${b.buy}">1本からたのむ</a>
+  <p class="price">1本 ${price}円<wbr>（税込）。<wbr>7,000円<wbr>（税込）<wbr>以上の<wbr>ご注文は、<wbr>国内送料無料です。</p></div>
+  <div class="nx"><img src="1/img/b-${b.next}.webp" width="161" height="560" alt=""><div><p class="k">つぎの1本なら、</p><strong>${n.en}</strong><p>${b.why}</p><a class="more" data-cta="next-${b.next}" href="${n.buy}">この1本も見てみる</a></div></div>`;
+  tag(card);res.hidden=false;
+};
+const pick=(id,user)=>{
+  if(!B[id])return;
+  list.classList.add('on');
+  list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.b===id)));
+  show(id);
+  try{localStorage.setItem('noh02-pick',id)}catch(_){}
+  if(user){ev('tasting_pick',{beer:id});const r=res.getBoundingClientRect();if(r.top>innerHeight*.52)scrollTo({top:scrollY+r.top-innerHeight*.36,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+};
+list.addEventListener('click',e=>{const x=e.target.closest('button');if(x)pick(x.dataset.b,true)});
+tag(document);
+let first=location.hash.slice(1);
+if(!B[first]){try{first=localStorage.getItem('noh02-pick')||''}catch(_){first=''}}
+if(B[first])pick(first,false);
+}
+</script>
+</body>
+</html>
