@@ -430,6 +430,10 @@
     var modes = $('bf-modes'); if (modes) modes.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-mode]'); if (!b) return; S.mode = b.dataset.mode; save('mode', S.mode); ev('bf_mode', { mode: S.mode }); renderAll(); renderCal();
     });
+    /* 「お店・酒販店・醸造所の使い方」のボタン：その指数に切りかえて、カードへ */
+    D.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () {
+      S.mode = b.dataset.go; save('mode', S.mode); ev('bf_trade', { mode: S.mode }); renderAll(); renderCal(); $('bf-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }); });
     var wk = $('bf-week'); if (wk) wk.addEventListener('click', function (e) { var b = e.target.closest('button[data-k]'); if (!b) return; S.day = b.dataset.k; renderCard(); renderWeek(); setShareLinks(); var c = $('bf-card'); if (c && c.getBoundingClientRect().top < 0) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     var cal = $('bf-cal'); if (cal) cal.addEventListener('click', function (e) { var b = e.target.closest('button[data-k]'); if (b) calDetail(b.dataset.k); });
     var top = $('bf-top'); if (top) top.addEventListener('click', function (e) { var b = e.target.closest('button[data-k]'); if (b) { calDetail(b.dataset.k); var t = D.querySelector('#bf-cal button[data-k="' + b.dataset.k + '"]'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } });

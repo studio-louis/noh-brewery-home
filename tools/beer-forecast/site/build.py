@@ -134,6 +134,22 @@ def week_block(extra_note=''):
   </div></section>'''
 
 
+def trade_block():
+    """クラフトビールを扱う事業者（飲食店・酒販店・醸造所）への言葉と、使い方"""
+    h, o = M['beer'], M['out']
+    return f'''<section class="sec" id="trade" aria-labelledby="h-trade"><div class="wrap">
+    <h2 id="h-trade"><span class="ib">クラフトビールを扱う、</span><span class="ib">全国のみなさんへ</span></h2>
+    <p class="lead">仕入れが多すぎると、おいしい時期を過ぎてしまう。少なすぎると、飲みたい人に届かない。その量を決めるときの、目安のひとつになればと思い、この予報をつくりました。無料で、登録もいりません。お店の中での共有や印刷も、どうぞご自由に。</p>
+    <p class="sign"><span class="ib">広島県三次市の醸造所</span><span class="ib">HIROSHIMA NOH BREWERY</span></p>
+    <ul class="uses">
+      <li><h3>飲食店・ビアバー</h3><p>「お店で飲む」指数を見てください。金曜は月曜の{o['dow'][4]:.1f}倍、土曜は{o['dow'][5]:.1f}倍。月〜木曜でも、祝日の前の日はふだんの同じ曜日の{o['prehol']:.1f}倍。樽の用意と、人の配置の目安に。</p><button type="button" class="btn" data-go="out">「お店で飲む」指数を見る</button></li>
+      <li><h3>酒販店・小売店</h3><p>「家で飲む」指数を見てください。土曜は月曜の{h['dow'][5]:.1f}倍。最高気温が26℃をこえると、1℃ごとに約{h['pT26']:.1f}%増えます。週末と連休の前の、仕入れの目安に。</p><button type="button" class="btn" data-go="beer">「家で飲む」指数を見る</button></li>
+      <li><h3>醸造所</h3><p>12か月の暦を見てください。山は年末とお盆、谷は1月と2月。仕込みと発送の日を、逆算する目安に。</p><a class="btn" href="#year">12か月の暦を見る</a></li>
+    </ul>
+    <p class="note">どれも、国の統計から計算した全体の目安です。お店の場所や、近くの催しは入っていません。ご自分のお店の記録とくらべながらお使いください。ほしい数字やご意見は、<a href="mailto:mail@nachubio.com">mail@nachubio.com</a> へお寄せください。</p>
+  </div></section>'''
+
+
 def cal_block():
     leg = ''.join(f'<li><i class="l{i}"></i>{LV[i]}（{LV_RANGE[i]}）</li>' for i in range(1, 6))
     return f'''<section class="sec band" id="year" aria-labelledby="h-year"><div class="wrap">
@@ -416,6 +432,7 @@ def hub_page(A):
         <p class="plan">HIROSHIMA NOH BREWERY の特別企画</p>
         <h1 id="h-hero"><span class="ib">クラフトビール</span><span class="ib">予報</span><small>天気と暦でよむ、47都道府県の「クラフトビール指数」</small></h1>
         <p class="lede">その日、ビールがどれだけ出るか。気象庁の予報と平年値、総務省「家計調査」の日ごとの支出（2,861日分）から計算して、毎日お届けします。</p>
+        <p class="for">クラフトビールを扱う全国のお店・酒販店・醸造所の、仕入れと仕込みの目安に。<a href="#trade">使い方を見る</a></p>
         <div class="picker"><label>都道府県をえらぶ{pref_select('hiroshima')}</label><button type="button" id="bf-geo">現在地から選ぶ</button></div>
         <p class="note"><a id="bf-more" href="/beer-forecast/hiroshima/">広島県のくわしいページ（月ごとの表・統計）</a></p>
       </div>
@@ -423,6 +440,7 @@ def hub_page(A):
     </div>
   </div></section>
   {week_block()}
+  {trade_block()}
   {cal_block()}
   <section class="sec" id="bf-japan" aria-labelledby="h-japan"><div class="wrap">
     <h2 id="h-japan">全国のきょう・あす</h2>

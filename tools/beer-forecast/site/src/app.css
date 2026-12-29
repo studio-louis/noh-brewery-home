@@ -173,6 +173,17 @@ a.btn.pri{border-bottom-color:var(--ink)}
 .calc ol b{font-variant-numeric:tabular-nums}
 @media (min-width:900px){.calc{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}}
 
+/* ---- クラフトビールを扱うみなさんへ ---- */
+.for{margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--hair);font-size:15px;line-height:1.9;max-width:34em}
+.for a{white-space:nowrap;margin-left:.4em}
+.sec h2 .ib{display:inline-block}
+.sign{margin:14px 0 0;font:600 15px/1.8 var(--serif);letter-spacing:.06em}
+.sign .ib{display:inline-block;margin-right:1.2em}
+.uses{list-style:none;margin:30px 0 0;padding:0;display:grid;border-top:1px solid var(--hair)}
+.uses li{display:grid;align-content:start;justify-items:start;padding:20px 0 22px;border-bottom:1px solid var(--hair)}
+.uses p{margin:0 0 14px;font-size:15px}
+@media (min-width:900px){.uses{grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--hair)}.uses li{grid-template-rows:auto 1fr auto;border-bottom:0;padding:24px 28px 26px;border-left:1px solid var(--hair)}.uses li:first-child{padding-left:0;border-left:0}.uses li:last-child{padding-right:0}}
+
 /* ---- 12か月の暦 ---- */
 .cal{display:flex;gap:26px;margin:26px calc(var(--g) * -1) 0;padding:4px var(--g) 14px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--g);-webkit-overflow-scrolling:touch}
 .mon{flex:none;scroll-snap-align:start}

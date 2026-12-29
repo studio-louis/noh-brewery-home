@@ -35,6 +35,7 @@ rm -rf ../../../public_html/beer-forecast && cp -r /tmp/bf-dist/beer-forecast ..
 node daily.js ../../../public_html                                     # きょうの数字を入れる（忘れても、main に送ると定期実行が入れます）
 ```
 
+- 全国ページの「クラフトビールを扱う、全国のみなさんへ」の欄（`#trade`）と、最初の「使い方を見る」の一行は、`build.py` の `trade_block()` と `hub_page()` の `class="for"`。欄の中の倍率は `facts.json` から入ります（手で数字を書きません）。
 - 文章とHTMLは `build.py` と `gen_common.py`、画面の動きは `src/app.js`、計算は `src/core.js`、画面と毎朝の書き出しで共通の文と表は `src/view.js`、見た目は `src/app.css`。
 - CSS・JS・係数ファイルは、中身が変わると名前（ハッシュ）が変わります。古いファイルはサーバーに残りますが、害はありません。
 - 書体: `make_font.py` は見出し用の明朝を、ページで使う字だけに絞ります（Noto Serif CJK JP SemiBold が `/usr/share/fonts/opentype/noto/` に必要）。先に `build.py` を1回動かしてから実行し、もう1回 `build.py`。
