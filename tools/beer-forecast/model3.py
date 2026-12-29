@@ -1,6 +1,6 @@
 import os as _os
 ROOT = _os.environ.get('BF_ROOT') or _os.path.dirname(_os.path.abspath(__file__))  # このフォルダー（tools/beer-forecast）
-import sys,json,datetime,numpy as np,pandas as pd,statsmodels.api as sm
+import sys,json,datetime,numpy as np,pandas as pd,statsmodels.api as sm,jpholiday
 sys.path.insert(0,ROOT)
 import step1 as S, model as M
 df=S.df
@@ -38,6 +38,13 @@ def base_design(d,nobase=()):
     for y in d.y.unique():
         t=S.third_sunday_june(int(y)); fd[d.date==pd.Timestamp(t)]=1.0; fs[d.date==pd.Timestamp(t-datetime.timedelta(1))]=1.0
     X['fathers_sun']=fd; X['fathers_sat']=fs
+    # 3連休（月曜が祝日）の金・土・日。行事の期間（GROUPS）は日付ごとの効果で表しているので、のぞく
+    md=d.m*100+d.d; inw=pd.Series(False,index=d.index)
+    for a,b in GROUPS.values(): inw|=md.between(a,b)
+    mon=lambda k: pd.Series([jpholiday.is_holiday((t+pd.Timedelta(days=k)).date()) for t in d.date],index=d.index)
+    sun=(d.dow==6)&mon(1)&~inw; sat=(d.dow==5)&mon(2)&~inw; fr=(d.dow==4)&(d.hol==0)&mon(3)&~inw
+    X['ren_all']=(fr|sat|sun).astype(float)      # 家で飲む：金・土・日をまとめた1つの効果（別々にするより、2025〜26年によく当たった）
+    X['ren_sun']=sun.astype(float)               # お店で飲む：日曜だけ（金・土は、はっきりした差が出なかった）
     for k in range(2,32): X[f'dom{k}']=(d.d==k).astype(float)
     return X[[c for c in X.columns if not any(c.startswith(q) for q in nobase)]]
 def spec_design(d):
@@ -95,10 +102,10 @@ def holdout(ycol,start,weather,drop=(),nobase=()):
         out[uw]=dict(n=len(a),corr=float(np.corrcoef(a,q)[0,1]),r2=float(1-np.sum((a-q)**2)/np.sum(a**2)),med=float(np.median(np.abs(err))),p80=float(np.percentile(np.abs(err),80)))
     return out
 if __name__=='__main__':
-    for ycol,start,weather in (('beer','2019-01-01',True),('insyu','2023-01-01',False)):
-        mo=fit(ycol,start,weather)
+    for ycol,start,weather,nb in (('beer','2019-01-01',True,('ren_sun',)),('insyu','2023-01-01',False,('fathers','ren_all'))):
+        mo=fit(ycol,start,weather,nobase=nb)
         print('==',ycol,'n',mo['n'],'R2_1',round(mo['r2_1'],4),'bT',round(mo['bT'],5),'bT26',round(mo['bT26'],5),'rho',round(mo['rho'],4))
         print(' base dow/hol:',' '.join(f"{c}:{mo['p1'][c]:+.3f}" for c in mo['bcols'] if not c.startswith('dom')))
         print(' specials:',' '.join(f"{c}:{mo['p2'][c]:+.2f}(t{mo['t2'][c]:+.1f})" for c in mo['scols']))
         hv=mo['hv']-np.mean(mo['hv']); print(' 旬 baseline x100:',' '.join(f"{v*100:+.0f}" for v in hv))
-        print(' holdout:',{k:{a:round(b,3) for a,b in v.items()} for k,v in holdout(ycol,start,weather).items()})
+        print(' holdout:',{k:{a:round(b,3) for a,b in v.items()} for k,v in holdout(ycol,start,weather,nobase=nb).items()})

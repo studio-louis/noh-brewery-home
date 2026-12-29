@@ -35,10 +35,14 @@ class Engine:
         f=third_sunday_june(dt.year)
         if dt==f: e+=k['fathers_sun']
         elif dt==f-datetime.timedelta(1): e+=k['fathers_sat']
+        ing=False
         for g,(a,b) in self.P['groups'].items():
             if a<=mmdd<=b:
+                ing=True
                 if wd>=5: e+=k['group'][g][0]
                 elif wd==4: e+=k['group'][g][1]
+        # 3連休（月曜が祝日）の金・土・日。行事の期間は、日付ごとの効果に入っているので足さない
+        if wd>=4 and not ing and not (wd==4 and h) and self.is_hol(dt+datetime.timedelta(7-wd)): e+=k['ren'][wd-4]
         e+=k['dom'][dt.day-1]
         return e
     def f(self,kind,T):

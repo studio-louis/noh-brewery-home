@@ -31,9 +31,9 @@ def main():
     F={}
     b=P['beer']; o=P['out']; ex=math.exp
     F['model']=dict(
-        beer=dict(n=META['beer']['n'],r2=META['beer']['r2'],period='2019年1月〜2026年10月',dow=[ex(x) for x in b['dow']],hol=ex(b['hol_wd']),prehol=ex(b['prehol']),fathers=ex(b['fathers_sun']),fathers_sat=ex(b['fathers_sat']),
+        beer=dict(n=META['beer']['n'],r2=META['beer']['r2'],period='2019年1月〜2026年10月',dow=[ex(x) for x in b['dow']],hol=ex(b['hol_wd']),prehol=ex(b['prehol']),ren=ex(b['ren'][1]),fathers=ex(b['fathers_sun']),fathers_sat=ex(b['fathers_sat']),
                   pT=b['bT']*100,pT26=(b['bT']+b['bT26'])*100,rain=(ex(b['rho'])-1)*100,dom={str(i+1):(ex(v)-1)*100 for i,v in enumerate(b['dom'])},t=META['beer']['t']),
-        out=dict(n=META['out']['n'],r2=META['out']['r2'],period='2023年1月〜2026年10月',dow=[ex(x) for x in o['dow']],hol=ex(o['hol_wd']),prehol=ex(o['prehol']),dom={str(i+1):(ex(v)-1)*100 for i,v in enumerate(o['dom'])},t=META['out']['t']),
+        out=dict(n=META['out']['n'],r2=META['out']['r2'],period='2023年1月〜2026年10月',dow=[ex(x) for x in o['dow']],hol=ex(o['hol_wd']),prehol=ex(o['prehol']),ren=ex(o['ren'][2]),dom={str(i+1):(ex(v)-1)*100 for i,v in enumerate(o['dom'])},t=META['out']['t']),
         holdout=META['holdout'])
     # national-normal 2027
     nat={}

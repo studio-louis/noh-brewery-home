@@ -23,7 +23,7 @@ def days(a,b):
 def main():
     C=dict(v=P['version'],knotT=P['knotT'],knots=P['knots'],groups=P['groups'],tnat=P['tnat'],rnat=P['rnat'])
     for k in ('beer','out'):
-        C[k]={x:P[k][x] for x in ('dow','hol_wd','prehol','fathers_sun','fathers_sat','special','group','dom','base','bT','bT26','rho')}
+        C[k]={x:P[k][x] for x in ('dow','hol_wd','prehol','ren','fathers_sun','fathers_sat','special','group','dom','base','bT','bT26','rho')}
     C['holidays']=[h for h in P['holidays'] if '2026-12-01'<=h<='2029-12-31']
     C['prefs']=[]
     for jis,slug,name,code in prefs.PREFS:

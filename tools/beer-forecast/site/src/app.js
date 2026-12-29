@@ -151,7 +151,10 @@
     if (md >= 429 && md <= 505) return '大型連休';
     /* 父の日は、効果がはっきり出た「家で飲む」だけ（お店は係数が0） */
     if (key === f && K.fathers_sun) return '父の日'; if (key === C.addDays(f, -1) && K.fathers_sat) return '父の日の前日';
-    if (C.isHol(key)) return '祝日'; return WD[C.wd(key)] + '曜';
+    /* 3連休（月曜が祝日）の金・土・日。効果のある日だけ（お店は日曜だけ） */
+    var w = C.wd(key), h = C.isHol(key);
+    if (w >= 4 && !(w === 4 && h) && C.isHol(C.addDays(key, 7 - w)) && K.ren[w - 4]) return w === 4 ? '3連休の前の日' : '3連休の' + WD[w] + '曜';
+    if (h) return '祝日'; if (w < 4 && C.isHol(C.addDays(key, 1))) return '祝日の前の日'; return WD[w] + '曜';
   }
   function fmtDateY(key) { var q = C.parts(key); return (q.y !== C.parts(S.today).y ? q.y + '年' : '') + fmtDate(key); }
   function yearRows() {

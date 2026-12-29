@@ -42,9 +42,9 @@ var BFCore = (function () {
     return va * (1 - w) + vb * w;
   }
 
-  /* ---- 暦の効果：曜日、祝日、祝前日、年末年始・お盆・連休、父の日、月の中の日にち ---- */
+  /* ---- 暦の効果：曜日、祝日、祝前日、3連休、年末年始・お盆・大型連休、父の日、月の中の日にち ---- */
   function cal(kind, key) {
-    var k = P[kind], q = parts(key), w = wd(key), e = k.dow[w], h = isHol(key), mmdd = q.m * 100 + q.d, g, r;
+    var k = P[kind], q = parts(key), w = wd(key), e = k.dow[w], h = isHol(key), mmdd = q.m * 100 + q.d, g, r, ing = false;
     if (h && w < 5) e += k.hol_wd;
     if (!h && w < 4 && isHol(addDays(key, 1))) e += k.prehol;
     if (k.special[mmdd] != null) e += k.special[mmdd];
@@ -52,8 +52,10 @@ var BFCore = (function () {
     if (key === f) e += k.fathers_sun; else if (key === addDays(f, -1)) e += k.fathers_sat;
     for (g in P.groups) {
       r = P.groups[g];
-      if (mmdd >= r[0] && mmdd <= r[1]) { if (w >= 5) e += k.group[g][0]; else if (w === 4) e += k.group[g][1]; }
+      if (mmdd >= r[0] && mmdd <= r[1]) { ing = true; if (w >= 5) e += k.group[g][0]; else if (w === 4) e += k.group[g][1]; }
     }
+    /* 3連休（月曜が祝日）の金・土・日。行事の期間は、日付ごとの効果に入っているので足さない */
+    if (w >= 4 && !ing && !(w === 4 && h) && isHol(addDays(key, 7 - w))) e += k.ren[w - 4];
     return e + k.dom[q.d - 1];
   }
 
