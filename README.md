@@ -7,6 +7,7 @@ HIROSHIMA NOH BREWERY 公式サイト（https://hiroshima-noh-brewery.com/）の
 - 前のトップページに戻すときは、`public_html/index.html` と `public_html/en/index.html` を消して main に入れます。
 - `public_html/02/` は、三つ折りリーフレット「NOH TASTING COLLECTION 02」のQRから開くページです。紙に刷ったQRの行き先なので、住所（/02/）は変えません。写真や書体を変えたら、中のフォルダー `1/` の数字を変えます。1本の値段は、2027-02-01 から自動で690円に変わります。検索には出しません（noindex）。
 - `public_html/beer-forecast/` は、特別企画「クラフトビール予報」です（全国ページ1 + 都道府県ページ47）。その日にビールがどれだけ出るかの目安を、気象庁の予報と総務省「家計調査」から計算します。予報は、見る人のブラウザーが気象庁のサイトから直接読みます。ページは `tools/beer-forecast/` の道具でつくったものなので、直すときは道具のほうを直して、作り直します（手順は `tools/beer-forecast/README.md`）。
+- **毎朝5時台に、GitHub の定期実行（`.github/workflows/beer-forecast-daily.yml`）が、その日の47都道府県の指数を `public_html/beer-forecast/` と `sitemap-home.xml` に書きこみ、main に記録します。** main には毎日コミットが入るので、作業の前と送る前に、かならず最新の main を取りこみます。`.github/` はリポジトリのいちばん上にあり、`public_html` の外なので、サーバーへの自動反映は止まりません。
 - トップページ（日本語）には、クラフトビール予報への入口を5か所足しています（メニュー・スマホのメニュー・「よくある質問」の前の案内・フッター・足りない字の補い）。`<!-- beer-forecast:… -->` ではさんだ部分です。外すときは、そこを消します。
 - `tools/` の中身は、サーバーには入りません。
 - `/lp/b1/`・`/6lp/`・`/oem/` は、ここでは持ちません（サーバーのファイルを直接直します）。2026-12-24に計測を足す前の内容は `87e3214`、足したあとの内容は `ca0fdd5` の `public_html/` にあります。`/lp/b1/` は 2026-12-27 に20歳未満の注意書きを足しました（足したあとの内容は `2f66af6`）。`/6lp/` は同じ日に、HASSAKU SAISON と Hazy Pione の素材に小麦を足しました（足したあとの内容は `f5f5d84`）。

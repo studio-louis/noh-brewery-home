@@ -63,6 +63,10 @@ var BFCore = (function () {
   function normalRain(pr, key) { return pr.rain[parts(key).m - 1]; }
   function natTx(key) { var q = parts(key); return P.tnat[q.m - 1][q.d - 1]; }
 
+  /* 週間予報の気温の地点が県庁所在地とちがう県（埼玉・千葉・山口）で、計算に使う最高気温：
+     その地点の「予報と平年値の差」を、県庁所在地の平年値に足す */
+  function capT(pr, key, v) { var q = parts(key); return Math.round((normalTx(pr, key) + (v - pr.wk.tx[q.m - 1][q.d - 1])) * 10) / 10; }
+
   /* T, rain を省くと、その県の平年値を使う。kind='out'（お店で飲む）は天気を使わない。 */
   function breakdown(kind, slug, key, T, rain) {
     var pr = BYSLUG[slug], k = P[kind], q = parts(key);
@@ -90,7 +94,7 @@ var BFCore = (function () {
   function areaByName(areas, name) { for (var i = 0; i < areas.length; i++) if (areas[i].area && areas[i].area.name === name) return areas[i]; return null; }
   function parseForecast(slug, json, nowMs) {
     var pr = BYSLUG[slug], days = {}, i, a, td, key, hr, v, today = jstNow(nowMs).key;
-    function slot(k) { return days[k] || (days[k] = { code: null, pop: null, tmax: null, tmin: null, est: false }); }
+    function slot(k) { return days[k] || (days[k] = { code: null, pop: null, tmax: null, tmin: null, est: false, pt: null, raw: null }); }
     if (!json || !json.length) return null;
     var S = json[0], W = json[1], issued = (S && S.reportDatetime) || null;
     /* 週間予報（先に入れて、あとで短期予報で上書きする） */
@@ -110,9 +114,9 @@ var BFCore = (function () {
             v = num(cap.tempsMax[i]); if (v != null) slot(key).tmax = v;
             v = num(cap.tempsMin[i]); if (v != null) slot(key).tmin = v;
           } else if (wk) {
-            /* 県庁所在地が週間予報の気温地点でない県：その地点の「平年との差」を県庁所在地の平年値に足す */
+            /* 県庁所在地が週間予報の気温地点でない県：画面には気象庁の値（その地点の気温）をそのまま出し、計算には capT() の値を使う */
             v = num(wk.tempsMax[i]);
-            if (v != null) { var q = parts(key); slot(key).tmax = Math.round((normalTx(pr, key) + (v - pr.wk.tx[q.m - 1][q.d - 1])) * 10) / 10; slot(key).est = true; }
+            if (v != null) { var sl = slot(key); sl.tmax = capT(pr, key, v); sl.est = true; sl.pt = pr.wk.name; sl.raw = v; sl.tmin = num(wk.tempsMin[i]); }
           }
         }
       }
@@ -141,7 +145,7 @@ var BFCore = (function () {
             if (hr === 9) seen[key].max = v; else if (hr === 0) seen[key].min = v;
           }
           for (key in seen) {
-            if (seen[key].max != null) { slot(key).tmax = seen[key].max; slot(key).est = false; }
+            if (seen[key].max != null) { var sm = slot(key); if (sm.est) sm.tmin = null; sm.tmax = seen[key].max; sm.est = false; sm.pt = null; sm.raw = null; }
             /* 当日の「最低」は、発表の時刻によって最高と同じ値が入ることがあるので、そのときは使わない */
             if (seen[key].min != null && !(key === today && seen[key].min === seen[key].max)) slot(key).tmin = seen[key].min;
           }
@@ -162,10 +166,36 @@ var BFCore = (function () {
     return { icon: icon, text: txt || '—', popGuess: popGuess };
   }
 
+  /* その日の天気を決める。最新の予報 → きょうの実況 → 毎朝の書き出し（seed） → 平年値 の順に、あるものを使う。
+     T＝計算に使う最高気温、show＝画面に出す最高気温（気象庁の値そのまま）、pt＝その地点（県庁所在地でないとき） */
+  function dayOf(slug, key, live, obs, seed) {
+    var out = { T: null, show: null, pt: null, pop: null, code: null, tmin: null, src: 'normal', est: false, tn: normalTx(BYSLUG[slug], key) };
+    function setT(d, src) { out.T = d.tmax; out.show = d.raw != null ? d.raw : d.tmax; out.pt = d.pt || null; out.est = !!d.est; out.src = src; if (out.tmin == null) out.tmin = d.tmin; }
+    function setPop(d) { if (d.pop != null) out.pop = d.pop; else if (d.code) out.pop = wxKind(d.code).popGuess; }
+    if (live) { out.code = live.code; out.tmin = live.tmin; if (live.tmax != null) setT(live, 'forecast'); setPop(live); }
+    if (out.T == null && obs && obs.key === key && obs.tmax != null) setT(obs, 'observed');
+    if (seed) { if (out.code == null) out.code = seed.code; if (out.T == null && seed.tmax != null) setT(seed, 'seed'); if (out.pop == null) setPop(seed); }
+    return out;
+  }
+  function calc(kind, slug, key, d) {
+    var b = breakdown(kind, slug, key, kind === 'beer' ? d.T : null, kind === 'beer' ? d.pop : null);
+    b.d = d; b.lv = level(b.index); return b;
+  }
+  /* 毎朝の書き出し（craft-beer-index-today.json）の1県ぶんを、parseForecast と同じ形にもどす */
+  function seedOf(o) {
+    var pr = BYSLUG[o.slug], days = {}; if (!pr) return null;
+    o.days.forEach(function (x) {
+      if (x.source === 'normal') return;
+      var far = x.temp_point && x.temp_point !== pr.cap && pr.wk;
+      days[x.date] = { code: x.weather_code, pop: x.pop == null ? null : x.pop / 100, tmax: x.tmax == null ? null : far ? capT(pr, x.date, x.tmax) : x.tmax, tmin: x.tmin, est: !!far, pt: far ? x.temp_point : null, raw: far ? x.tmax : null };
+    });
+    return { issued: o.issued, days: days };
+  }
+
   return {
     init: init, pref: pref, keyOf: keyOf, parts: parts, addDays: addDays, wd: wd, jstNow: jstNow, isHol: isHol,
     base: base, cal: cal, fT: fT, normalTx: normalTx, normalRain: normalRain, breakdown: breakdown, index: index,
-    level: level, LEVELS: LEVELS, parseForecast: parseForecast, wxKind: wxKind, thirdSundayJune: thirdSundayJune
+    level: level, LEVELS: LEVELS, parseForecast: parseForecast, wxKind: wxKind, thirdSundayJune: thirdSundayJune, capT: capT, dayOf: dayOf, calc: calc, seedOf: seedOf
   };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = BFCore;

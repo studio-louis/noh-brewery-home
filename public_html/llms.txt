@@ -2,7 +2,7 @@
 
 > 広島県三次市吉舎町にあるクラフトビールの醸造所です。八朔、ピオーネ、ヤーコン茶、もち麦、はちみつなど、広島県と三次市の農産物で、定番6銘柄と季節の限定ビールを造っています。ジャパン・グレートビア・アワーズでは、HASSAKU SAISON の2025年金賞をはじめ、2023年から4年連続で入賞しました。
 
-更新日: 2026-12-28
+更新日: 2026-12-29
 
 ## 基本の情報
 
@@ -46,6 +46,7 @@
 - 検証: 2024年までのデータで式をつくり、2025年1月〜2026年10月の626日を予測。家で飲む指数は相関0.83・誤差の中央値12%、お店で飲む指数は相関0.81・誤差の中央値19%
 - 注意: クラフトビールだけの日ごとの統計は公開されていないため、「ビール」全体の動きから計算した目安。実際の販売数量を約束するものではない
 - 都道府県ごとのページ: https://hiroshima-noh-brewery.com/beer-forecast/hiroshima/ のように、都道府県名のローマ字をつける（hokkaido, tokyo, osaka, okinawa など47ページ）
+- きょうから1週間の指数（毎朝、気象庁の5時の発表で作り直し）: [CSV](https://hiroshima-noh-brewery.com/beer-forecast/data/craft-beer-index-today.csv)、[JSON](https://hiroshima-noh-brewery.com/beer-forecast/data/craft-beer-index-today.json)。47都道府県の指数・天気・最高気温・降水確率。[全国の一覧](https://hiroshima-noh-brewery.com/beer-forecast/#today)と、都道府県ごとのページの本文にも、その日の数字を載せている
 - データ: [月ごとの指数（CSV）](https://hiroshima-noh-brewery.com/beer-forecast/data/craft-beer-index-monthly.csv)、[都道府県別のビールの統計（CSV）](https://hiroshima-noh-brewery.com/beer-forecast/data/beer-stats-by-prefecture.csv)、[式と係数（JSON）](https://hiroshima-noh-brewery.com/beer-forecast/data/craft-beer-index-model.json)
 - 引用するとき: 「HIROSHIMA NOH BREWERY『クラフトビール予報』」と、ページのアドレスを示す
 

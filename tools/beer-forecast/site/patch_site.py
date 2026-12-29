@@ -20,8 +20,9 @@ urls = [ROOT] + [ROOT + x['slug'] + '/' for x in P['prefs']]
 add = ''.join('<url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, UPDATED) for u in urls)
 assert s.count('</urlset>') == 1
 s = s.replace('</urlset>', add + '</urlset>')
-# トップページ（日本語）に入口を足したので、日付を新しくする
-s, n = re.subn(r'(<url><loc>' + re.escape(SITE) + r'/</loc><lastmod>)[0-9-]+(</lastmod>)', r'\g<1>' + UPDATED + r'\g<2>', s)
+# トップページ（日本語）に入口を足した日より前の日付なら、新しくする
+TOP_DATE = '2026-12-28'
+s, n = re.subn(r'(<url><loc>' + re.escape(SITE) + r'/</loc><lastmod>)([0-9-]+)(</lastmod>)', lambda m: m.group(1) + max(m.group(2), TOP_DATE) + m.group(3), s)
 assert n == 1
 open(p, 'w', encoding='utf-8', newline='\n').write(s)
 print('sitemap urls', s.count('<url>'))
@@ -38,6 +39,7 @@ sec = '''## クラフトビール予報（特別企画）
 - 検証: 2024年までのデータで式をつくり、2025年1月〜2026年10月の%(hn)d日を予測。家で飲む指数は相関%(hc).2f・誤差の中央値%(hm).0f%%、お店で飲む指数は相関%(oc).2f・誤差の中央値%(om).0f%%
 - 注意: クラフトビールだけの日ごとの統計は公開されていないため、「ビール」全体の動きから計算した目安。実際の販売数量を約束するものではない
 - 都道府県ごとのページ: %(root)shiroshima/ のように、都道府県名のローマ字をつける（hokkaido, tokyo, osaka, okinawa など47ページ）
+- きょうから1週間の指数（毎朝、気象庁の5時の発表で作り直し）: [CSV](%(root)sdata/craft-beer-index-today.csv)、[JSON](%(root)sdata/craft-beer-index-today.json)。47都道府県の指数・天気・最高気温・降水確率。[全国の一覧](%(root)s#today)と、都道府県ごとのページの本文にも、その日の数字を載せている
 - データ: [月ごとの指数（CSV）](%(root)sdata/craft-beer-index-monthly.csv)、[都道府県別のビールの統計（CSV）](%(root)sdata/beer-stats-by-prefecture.csv)、[式と係数（JSON）](%(root)sdata/craft-beer-index-model.json)
 - 引用するとき: 「HIROSHIMA NOH BREWERY『クラフトビール予報』」と、ページのアドレスを示す
 

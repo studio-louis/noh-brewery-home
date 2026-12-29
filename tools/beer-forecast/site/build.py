@@ -16,6 +16,7 @@ BY = {p['slug']: p for p in PREFS}
 REGIONS = ['北海道・東北', '関東', '中部', '近畿', '中国', '四国', '九州・沖縄']
 M = F['model']
 NAT = F['nat2027']
+TODAY_CSV, TODAY_JSON = 'craft-beer-index-today.csv', 'craft-beer-index-today.json'      # 中身は、毎朝の書き出し（daily.js）が作る
 TILE = {'hokkaido': (13, 0), 'aomori': (13, 1), 'akita': (12, 2), 'iwate': (13, 2), 'yamagata': (12, 3), 'miyagi': (13, 3),
         'ishikawa': (8, 4), 'toyama': (9, 4), 'niigata': (10, 4), 'fukushima': (12, 4),
         'fukui': (8, 5), 'gifu': (9, 5), 'nagano': (10, 5), 'gunma': (11, 5), 'tochigi': (12, 5), 'ibaraki': (13, 5),
@@ -94,17 +95,22 @@ def pref_select(cur=None):
     return ''.join(o)
 
 
+# <!--d:名前-->〜<!--/d:名前--> は、毎朝の書き出し（daily.js）が、その日の数字に置きかえるところ
+def slot(key, default=''):
+    return f'<!--d:{key}-->{default}<!--/d:{key}-->'
+
+
 def card_block():
-    return '''<article class="leaf needs-js" id="bf-card" aria-live="polite" aria-labelledby="bf-date">
-        <header class="leaf-head"><span id="bf-date">きょう</span><span id="bf-place"></span></header>
+    return f'''<article class="leaf" id="bf-card" aria-live="polite" aria-labelledby="bf-date">
+        <header class="leaf-head"><span id="bf-date">{slot('date', 'きょう')}</span><span id="bf-place">{slot('place')}</span></header>
         <div class="leaf-body">
           <div class="modes" id="bf-modes" role="group" aria-label="指数の種類"><button type="button" data-mode="beer" aria-pressed="true">家で飲む</button><button type="button" data-mode="out" aria-pressed="false">お店で飲む</button></div>
-          <p class="idx"><span class="idx-l">クラフトビール指数</span><strong id="bf-idx">—</strong><span id="bf-level" class="lv"></span></p>
-          <p class="say" id="bf-say">その県の平年の平均的な日を100とした目安です。</p>
-          <div class="wx" id="bf-wx"></div>
-          <dl class="parts" id="bf-parts" aria-label="指数の内訳（ふだんの日とくらべた増減）"></dl>
-          <p class="status" id="bf-status">計算のデータを読み込んでいます…</p>
-          <noscript><p>きょうの指数と1週間の予報は、JavaScript を有効にすると表示されます。月ごとの指数・統計・計算のしかたは、このまま読めます。</p></noscript>
+          <p class="idx"><span class="idx-l">クラフトビール指数</span><strong id="bf-idx">{slot('idx', '—')}</strong>{slot('level', '<span id="bf-level" class="lv"></span>')}</p>
+          <p class="say" id="bf-say">{slot('say', 'その県の平年の平均的な日を100とした目安です。')}</p>
+          <div class="wx" id="bf-wx">{slot('wx')}</div>
+          <dl class="parts" id="bf-parts" aria-label="指数の内訳（ふだんの日とくらべた増減）">{slot('parts')}</dl>
+          <p class="status" id="bf-status">{slot('status', '計算のデータを読み込んでいます…')}</p>
+          <noscript><p>毎朝計算した数字を表示しています。JavaScript を有効にすると、最新の予報での計算、12か月の暦、全国の地図、保存とシェアが使えます。</p></noscript>
           <div class="acts"><button type="button" class="btn pri" id="bf-save-img">画像で保存</button><button type="button" class="btn" id="bf-share">シェアする</button></div>
           <p class="sh"><a id="bf-sh-x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fhiroshima-noh-brewery.com%2Fbeer-forecast%2F" target="_blank" rel="noopener">X</a><a id="bf-sh-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fhiroshima-noh-brewery.com%2Fbeer-forecast%2F" target="_blank" rel="noopener">LINE</a><a id="bf-sh-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fhiroshima-noh-brewery.com%2Fbeer-forecast%2F" target="_blank" rel="noopener">Facebook</a><button type="button" id="bf-copy">文とリンクをコピー</button></p>
           <div class="reco" id="bf-reco"></div>
@@ -116,9 +122,9 @@ def card_block():
 def week_block(extra_note=''):
     return f'''<section class="sec" id="week" aria-labelledby="h-week"><div class="wrap">
     <h2 id="h-week">これからの1週間</h2>
-    <p class="lead">日にちを押すと、上のカードがその日に切りかわります。</p>
-    <ol class="week-list needs-js" id="bf-week"></ol>
-    <p class="note">きょう・あすは気象庁の府県天気予報、あさって以降は週間天気予報の最高気温と降水確率で計算します。予報のない日は平年値（1991〜2020年）を使います。{extra_note}</p>
+    <p class="lead" id="bf-sum">{slot('sum')}</p>
+    <ol class="week-list" id="bf-week">{slot('week')}</ol>
+    <p class="note">日にちを押すと、上のカードがその日に切りかわります。きょう・あすは気象庁の府県天気予報、あさって以降は週間天気予報の最高気温と降水確率で計算します。予報のない日は平年値（1991〜2020年）を使います。{extra_note}</p>
     <div class="calc noprint">
       <div><h3>お店の方へ：ふだんの本数から、目安を出す</h3>
       <label>ふだんの1日に出る本数（杯数）<input id="bf-calc-n" type="number" inputmode="numeric" min="1" max="99999" step="1" placeholder="例：24" autocomplete="off"></label>
@@ -321,7 +327,7 @@ def method_section():
       <li>総務省統計局「<a href="https://www.e-stat.go.jp/stat-search/files?toukei=00200561&amp;tstat=000000330001" target="_blank" rel="noopener">家計調査（家計収支編）二人以上の世帯 詳細結果表</a>」第6-16表（品目分類による日別支出）、第4-1表（都市階級・地方・都道府県庁所在市別）、第5-1表（世帯分布）。2019年1月〜2026年10月。</li>
       <li>総務省統計局「<a href="https://www.stat.go.jp/data/kakei/5.html" target="_blank" rel="noopener">家計調査 品目別都道府県庁所在市及び政令指定都市ランキング（2023年〜2025年平均）</a>」</li>
       <li>気象庁「<a href="https://www.data.jma.go.jp/stats/etrn/index.php" target="_blank" rel="noopener">過去の気象データ検索</a>」日ごとの値（2019〜2026年）、平年値（1991〜2020年、日別・月別）。</li>
-      <li>気象庁「<a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">天気予報</a>」（府県天気予報・週間天気予報）、「<a href="https://www.jma.go.jp/bosai/amedas/" target="_blank" rel="noopener">アメダス</a>」。ページを開いたときの最新の発表を、気象庁のサイトから直接読みこんでいます。</li>
+      <li>気象庁「<a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">天気予報</a>」（府県天気予報・週間天気予報）、「<a href="https://www.jma.go.jp/bosai/amedas/" target="_blank" rel="noopener">アメダス</a>」。ページを開いたときの最新の発表を、気象庁のサイトから直接読みこんでいます。毎朝の一覧とデータファイルは、5時の発表から作っています。</li>
       <li>国税庁「<a href="https://www.nta.go.jp/taxes/sake/shiori-gaikyo/shiori/2026/index.htm" target="_blank" rel="noopener">酒のしおり（令和8年7月）</a>」令和6年度 成人1人当たりの酒類販売（消費）数量表（都道府県別）。</li>
       <li>気象庁「<a href="https://ds.data.jma.go.jp/risk/pos_chousa.html" target="_blank" rel="noopener">スーパーマーケット及びコンビニエンスストア分野における気候リスク評価に関する調査報告書</a>」（2017年1月公表）。</li>
     </ul>
@@ -339,7 +345,7 @@ def faq_items_hub():
         ('雨の日は、ビールが売れなくなりますか？', f'家で飲むビールの購入は、1ミリ以上の雨の日に約{abs(b["rain"]):.0f}%少なくなりました。一方、お店で飲むお酒（外食の飲酒代）は、雨でも気温でも、はっきりした差が出ませんでした。'),
         ('一年でいちばんビールが出る日は、いつですか？', f'年末です。2027年の暦では、12月31日（指数{round(t[0][2])}）、12月30日（{round(t[1][2])}）、12月29日（{round(t[2][2])}）の順で、ふだんの日の{t[2][2]/100:.1f}〜{t[0][2]/100:.1f}倍。夏はお盆の8月13日（{round([x for x in t if x[0].endswith("08-13")][0][2])}）、初夏は父の日（{round([x for x in t if x[0].endswith("06-20")][0][2])}）が高くなります。'),
         ('何曜日が、いちばん出ますか？', f'家で飲むビールは土曜で、月曜の{b["dow"][5]:.1f}倍。日曜が{b["dow"][6]:.1f}倍、金曜が{b["dow"][4]:.1f}倍です。お店で飲むお酒は土曜が月曜の{o["dow"][5]:.1f}倍、金曜が{o["dow"][4]:.1f}倍で、曜日の差がずっと大きくなります。'),
-        ('指数は、いつ更新されますか？', '予報の部分は、ページを開くたびに、気象庁の最新の発表（ふつう5時・11時・17時）を読みこんで計算します。暦と平年値の部分は固定です。計算の式は、2019年1月〜2026年10月の統計からつくっています。'),
+        ('指数は、いつ更新されますか？', '画面の指数は、ページを開くたびに、気象庁の最新の発表（ふつう5時・11時・17時）を読みこんで計算します。47都道府県の一覧とデータファイル（CSV・JSON）は、毎朝、5時の発表をもとに作り直しています。暦と平年値の部分は固定です。計算の式は、2019年1月〜2026年10月の統計からつくっています。'),
         ('都道府県で指数がちがうのは、なぜですか？', 'それぞれの県庁所在地の気温と雨で計算しているからです。どの県も、その県の平年の年平均を100にそろえています。そのため県どうしの数字の差は、消費量の多い少ないではなく、「その日の天気と気候が、その県のふだんとくらべてどうか」を表します。'),
         ('クラフトビールだけのデータで、計算していますか？', 'いいえ。クラフトビールだけの日ごとの統計は公開されていないため、総務省「家計調査」の「ビール」の支出と、外食の「飲酒代」を使っています。クラフトビールの動きが、これと同じとはかぎりません。'),
         ('お店の仕入れや仕込みに、使えますか？', '目安として使えます。「ふだんの1日の本数 × 指数 ÷ 100」が、その日の見込みです。ただし、地域の行事やお店ごとの事情は入っていません。ご自分のお店の実績とくらべながら、参考のひとつにしてください。'),
@@ -385,16 +391,23 @@ def hub_page(A):
          'description': '47都道府県の「クラフトビール指数」を、きょう・1週間・12か月先まで表示。画像・CSV・カレンダーへの保存と、シェアができます。', 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'JPY'}, 'provider': {'@id': SITE + '/#brewery'}},
         {'@type': 'Dataset', '@id': url + '#dataset', 'name': 'クラフトビール指数（47都道府県・月別・平年値）と計算の係数', 'url': url + '#monthly', 'inLanguage': 'ja',
          'description': '気象庁の平年値（1991〜2020年）と、総務省「家計調査」の日別支出（2019年1月〜2026年10月）から計算した、47都道府県・月ごとのクラフトビール指数（各都道府県の平年の年平均の日＝100）。計算に使った係数（曜日、祝日、年末年始、気温、雨）と、都道府県別のビールの統計もふくみます。',
-         'creator': {'@id': SITE + '/#brewery'}, 'publisher': {'@id': SITE + '/#brewery'}, 'dateModified': UPDATED, 'temporalCoverage': '2019-01-01/2026-10-31', 'spatialCoverage': {'@type': 'Country', 'name': '日本'},
+         'creator': {'@id': SITE + '/#brewery'}, 'publisher': {'@id': SITE + '/#brewery'}, 'dateModified': MODEL_DATE, 'temporalCoverage': '2019-01-01/2026-10-31', 'spatialCoverage': {'@type': 'Country', 'name': '日本'},
          'keywords': ['クラフトビール', 'ビール', 'ビール指数', '気温', '天気', '需要予測', '都道府県', '家計調査', '平年値'],
          'variableMeasured': ['クラフトビール指数（家で飲む）', 'クラフトビール指数（お店で飲む）', '平年の最高気温', '真夏日の日数', 'ビールの支出金額', '成人1人当たりビール消費量'],
          'isBasedOn': ['https://www.e-stat.go.jp/stat-search/files?toukei=00200561&tstat=000000330001', 'https://www.data.jma.go.jp/stats/etrn/index.php', 'https://www.stat.go.jp/data/kakei/5.html', 'https://www.nta.go.jp/taxes/sake/shiori-gaikyo/shiori/2026/index.htm'],
          'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': ROOT + 'data/craft-beer-index-monthly.csv'}, {'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': ROOT + 'data/beer-stats-by-prefecture.csv'}, {'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': ROOT + 'data/craft-beer-index-model.json'}]},
+        {'@type': 'Dataset', '@id': url + '#dataset-today', 'name': 'クラフトビール指数（47都道府県・きょうから1週間、毎朝更新）', 'url': url + '#today', 'inLanguage': 'ja', 'isAccessibleForFree': True,
+         'description': '気象庁の予報と暦から毎朝計算する、47都道府県のクラフトビール指数（その県の平年の平均的な日＝100）。きょうからの7日ぶんの指数と、計算に使った天気・最高気温・降水確率をふくみます。',
+         'creator': {'@id': SITE + '/#brewery'}, 'publisher': {'@id': SITE + '/#brewery'}, 'dateModified': UPDATED, 'temporalCoverage': UPDATED, 'spatialCoverage': {'@type': 'Country', 'name': '日本'},
+         'keywords': ['クラフトビール', 'ビール指数', '予報', '天気', '都道府県', '需要予測'],
+         'variableMeasured': ['クラフトビール指数（家で飲む）', 'クラフトビール指数（お店で飲む）', '最高気温の予報', '降水確率の予報'],
+         'isBasedOn': ['https://www.jma.go.jp/bosai/forecast/', 'https://www.data.jma.go.jp/stats/etrn/index.php', 'https://www.e-stat.go.jp/stat-search/files?toukei=00200561&tstat=000000330001'],
+         'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': ROOT + 'data/' + TODAY_CSV}, {'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': ROOT + 'data/' + TODAY_JSON}]},
         faq_ld(items, url)]}
     b, o = M['beer'], M['out']
     nb = NAT['beer']
     tiles = ''.join(f'<button type="button" class="tile w3" data-slug="{p["slug"]}" style="--c:{TILE[p["slug"]][0]};--r:{TILE[p["slug"]][1]}">{short(p)}<b>—</b></button>' for p in PREFS)
-    body = f'''<body data-page="hub" data-params="/beer-forecast/data/{A['params']}">
+    body = f'''<body data-page="hub" data-params="/beer-forecast/data/{A['params']}" data-today="/beer-forecast/data/{TODAY_JSON}">
 {header()}
 <main id="main">
   <section class="hero" aria-labelledby="h-hero"><div class="wrap">
@@ -418,12 +431,18 @@ def hub_page(A):
     <div class="jmap needs-js" id="bf-map">{tiles}</div>
     <ul class="legend" id="bf-leg-w"><li><i class="w1"></i>−5%以下</li><li><i class="w2"></i>−5〜−1.5%</li><li><i class="w3"></i>ほぼ平年どおり</li><li><i class="w4"></i>+1.5〜+5%</li><li><i class="w5"></i>+5%以上</li></ul>
     <ul class="legend" id="bf-leg-l" hidden>{''.join(f'<li><i class="l{i}"></i>{LV[i]}</li>' for i in range(1, 6))}</ul>
-    <p class="note">数字は、気温と雨による増減です（平年の天気の日とくらべて）。曜日や行事をふくめた指数は、県を押すと上のカードに出ます。<span id="bf-map-st">はじめは±0%で、気象庁の予報を読みこむと、順に置きかわります。</span></p>
+    <p class="note">数字は、気温と雨による増減です（平年の天気の日とくらべて）。曜日や行事をふくめた指数は、県を押すと上のカードに出ます。<span id="bf-map-st">気象庁の予報を読みこむと、順に表示されます。</span></p>
     <div class="ranks" id="bf-ranks">
       <div><h3>天気が後押しする県</h3><ol class="rank" id="bf-rank-hi"></ol></div>
       <div><h3>天気で控えめになる県</h3><ol class="rank" id="bf-rank-lo"></ol></div>
     </div>
     <p class="note">「お店で飲む」に切りかえると、全国共通の指数を表示します（お店で飲む量は、天気との関係がはっきりしなかったため）。</p>
+    <div class="nation" id="today">
+      <h3>47都道府県の1週間</h3>
+      <p class="lead" id="bf-nation">{slot('nation')}</p>
+      <div class="tbl tall" tabindex="0" role="region" aria-label="47都道府県の1週間のクラフトビール指数（縦と横にスクロールできます）"><table class="data" id="bf-t47">{slot('t47', '<tbody><tr><td>気象庁の予報を読みこむと、一覧が出ます。</td></tr></tbody>')}</table></div>
+      <p class="note">この一覧は、毎朝、気象庁の5時の発表をもとに作り直しています。県名を押すと、その県のページへ。表計算ソフトやプログラムで使うときは、<a href="/beer-forecast/data/{TODAY_CSV}" download>CSV</a>・<a href="/beer-forecast/data/{TODAY_JSON}">JSON</a> をどうぞ。</p>
+    </div>
   </div></section>
   <section class="sec band" id="summary" aria-labelledby="h-sum"><div class="wrap">
     <h2 id="h-sum">ひと目でわかる要点</h2>
@@ -508,11 +527,11 @@ def pref_page(p, A):
         {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'ホーム', 'item': SITE + '/'}, {'@type': 'ListItem', 'position': 2, 'name': 'クラフトビール予報', 'item': ROOT}, {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]},
         faq_ld(items, url)]}
     rows = ''.join(f'<tr><th scope="row">{m+1}月</th><td class="k l{level(mo[m])}">{round(mo[m])}</td><td>{LV[level(mo[m])]}</td><td>{n1(f["tmax_m"][m])}</td><td>{n1(f["rain1_m"][m])}</td></tr>' for m in range(12))
-    wknote = f'{name}の週間天気予報は、気温の地点が{f["wk"]}のため、あさって以降の最高気温は「{f["wk"]}の予報と平年値の差」を{cap}の平年値に足して推定しています。' if f['wk'] else ''
+    wknote = f'{name}の週間天気予報は、気温の地点が{f["wk"]}です。あさって以降の気温は{f["wk"]}の予報をそのまま表示し、指数は「{f["wk"]}の予報と平年値の差」を{cap}の平年値にあてはめて計算しています。' if f['wk'] else ''
     nta_dd = f'{f["nta_beer"]:.1f}<small>L／{f["nta_rank"]}位</small>' if f['nta_beer'] is not None else '—<small>表になし</small>'
     local = slug == 'hiroshima'
     local_p = '<p>HIROSHIMA NOH BREWERY は、広島県三次市吉舎町の醸造所です。広島県内で飲める・買えるお店は、<a href="' + SITE + '/eatbuy/">お店の一覧</a>にまとめています。</p>' if local else ''
-    body = f'''<body data-page="pref" data-pref="{slug}" data-params="/beer-forecast/data/{A['params']}">
+    body = f'''<body data-page="pref" data-pref="{slug}" data-params="/beer-forecast/data/{A['params']}" data-today="/beer-forecast/data/{TODAY_JSON}">
 {header()}
 <main id="main">
   <div class="wrap"><nav class="crumb" aria-label="現在の場所"><a href="/">ホーム</a> ／ <a href="/beer-forecast/">クラフトビール予報</a> ／ {name}</nav></div>
@@ -597,7 +616,7 @@ def data_files():
     out['beer-stats-by-prefecture.csv'] = '\ufeff' + s.getvalue() + '\r\n"出典：総務省統計局「家計調査（二人以上の世帯）」2023〜2025年平均／国税庁「酒のしおり（令和8年7月）」令和6年度／気象庁「平年値（1991〜2020年）」。 ' + ROOT + '"\r\n'
     b, o = M['beer'], M['out']
     model = {
-        'name': 'クラフトビール指数（HIROSHIMA NOH BREWERY「クラフトビール予報」）', 'url': ROOT, 'version': P['v'], 'updated': UPDATED,
+        'name': 'クラフトビール指数（HIROSHIMA NOH BREWERY「クラフトビール予報」）', 'url': ROOT, 'version': P['v'], 'updated': MODEL_DATE,
         'definition': '指数 = 100 × exp( base(旬) + calendar(日付) + f(最高気温) − f(全国の平年の最高気温) + rho × (雨の確率 − 全国の平年の雨の日の割合) − norm(都道府県) )。f(T) = bT×T + bT26×max(0, T−26)。各都道府県の平年の年平均の日が100。',
         'data': {'household_survey': '総務省統計局 家計調査（二人以上の世帯）第6-16表 日別支出「ビール」「飲酒代」 2019-01-01〜2026-10-31', 'weather': '気象庁 過去の気象データ（全国10都市を家計調査の地方別世帯数で加重）、平年値 1991〜2020年、府県天気予報・週間天気予報',
                  'n_days_beer': b['n'], 'n_days_out': o['n'], 'r2_within_month_beer': round(b['r2'], 4), 'r2_within_month_out': round(o['r2'], 4)},
@@ -616,9 +635,7 @@ def data_files():
 def main():
     if os.path.exists(BF):
         shutil.rmtree(BF)
-    core = open(os.path.join(HERE, 'src/core.js'), encoding='utf-8').read()
-    app = open(os.path.join(HERE, 'src/app.js'), encoding='utf-8').read()
-    js = core + '\n' + app
+    js = '\n'.join(open(os.path.join(HERE, 'src', x), encoding='utf-8').read() for x in ('core.js', 'view.js', 'app.js'))
     params = json.dumps(P, ensure_ascii=False, separators=(',', ':'))
     A = {'js': hashed('app.js', js), 'params': hashed('params.json', params)}
     fontdir = os.path.join(HERE, 'font')

@@ -3,8 +3,9 @@ import html, math, json
 
 SITE = 'https://hiroshima-noh-brewery.com'
 ROOT = SITE + '/beer-forecast/'
-UPDATED = '2026-12-28'
-UPDATED_JA = '2026年12月28日'
+UPDATED = '2026-12-29'
+UPDATED_JA = '2026年12月29日'
+MODEL_DATE = '2026-12-28'       # 計算の式と係数を作った日
 LV = ['', '静かな日', 'ふだんの日', 'やや出る日', 'よく出る日', 'とても出る日']
 LV_RANGE = ['', '75未満', '75〜94', '95〜119', '120〜159', '160以上']
 WD = '月火水木金土日'
@@ -103,7 +104,7 @@ def footer():
         <p>20歳未満の飲酒は法律で禁止されています。飲酒運転は法律で禁止されています。妊娠中・授乳期の飲酒は、胎児・乳児の発育に悪影響を与えるおそれがあります。お酒は適量を。</p>
         <p>クラフトビール指数は、公的な統計と気象データから計算した目安で、実際の販売数量を約束するものではありません。</p>
         <p class="ga">このサイトでは、利用状況を知るために Google アナリティクスを使っています。Cookie を使って、個人を特定しない形でデータを集めています。<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google によるデータの使い方</a> ／ <a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">計測を止める方法</a></p>
-        <p>&copy; HIROSHIMA NOH BREWERY / 株式会社なちゅbio<span class="upd">最終更新 <time datetime="{UPDATED}">{UPDATED_JA}</time></span></p>
+        <p>&copy; HIROSHIMA NOH BREWERY / 株式会社なちゅbio<span class="upd">最終更新 <!--d:upd--><time datetime="{UPDATED}">{UPDATED_JA}</time><!--/d:upd--></span></p>
       </div>
     </div>
   </div>

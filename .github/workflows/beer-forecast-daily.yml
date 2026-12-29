@@ -1,0 +1,38 @@
+# クラフトビール予報：毎朝、47都道府県の指数を、ページとデータファイルに書き出す
+# くわしくは tools/beer-forecast/README.md の「毎朝の書き出し」
+name: クラフトビール予報（毎朝の書き出し）
+
+on:
+  schedule:
+    # 時刻は UTC。日本時間の 5:17 と 6:47。2回目は予備で、1回目ができていれば何も変えない
+    - cron: '17 20 * * *'
+    - cron: '47 21 * * *'
+  # 手で動かすとき（Actions の画面の Run workflow）
+  workflow_dispatch:
+  # 予報のページや道具を直して main に送ったときも、すぐに数字を入れ直す
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/beer-forecast-daily.yml'
+      - 'tools/beer-forecast/site/**'
+      - 'public_html/beer-forecast/**'
+
+# main にファイルを記録する権限だけ
+permissions:
+  contents: write
+
+concurrency:
+  group: beer-forecast-daily
+  cancel-in-progress: false
+
+jobs:
+  write:
+    name: きょうの指数を書き出す
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: 気象庁の予報を読み、指数を書き出して、変わった分だけ記録する
+        run: bash tools/beer-forecast/site/daily.sh
