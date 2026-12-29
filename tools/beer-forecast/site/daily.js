@@ -7,6 +7,8 @@
      --from <フォルダー>  気象庁のかわりに、保存した予報（<予報区の番号>.json）を読む（試し用）
      --now <時刻>         いまの時刻を指定する（試し用。例 2026-12-29T05:20:00+09:00）
      --msg <ファイル>     記録（コミット）に使う1行の文を、このファイルに書く
+     --hourly             1時間に1回の起動のとき。朝5時10分より前と、きょうの5時からあとの発表で
+                          全県の分がもう書けているときは、何もしないで終わる（終了コード0）
 
    おかしなことがあれば、何も書きかえずに終わる（終了コード1）。前の日の数字は、日付つきでそのまま残る。 */
 'use strict';
@@ -20,9 +22,10 @@ const CSV = 'craft-beer-index-today.csv', JSN = 'craft-beer-index-today.json';
 const HUB_PREF = 'hiroshima';        // 全国ページのカードに、はじめに出す県
 const MAX_MISSING = 2;               // 予報を読めない県がこれより多いときは、書き出しをやめる
 const MAX_AGE_H = 20;                // これより古い発表は使わない（前の日の17時の発表は使える）
+const READY = '05:10';               // --hourly のとき、これより前は待つ（気象庁の5時の発表が出そろうまで）
 
 const opt = {}, rest = [];
-for (let i = 2; i < process.argv.length; i++) { const a = process.argv[i]; if (a.startsWith('--')) opt[a.slice(2)] = process.argv[++i]; else rest.push(a); }
+for (let i = 2; i < process.argv.length; i++) { const a = process.argv[i]; if (a === '--hourly') opt.hourly = true; else if (a.startsWith('--')) opt[a.slice(2)] = process.argv[++i]; else rest.push(a); }
 if (!rest[0]) { console.error('使い方: node daily.js <public_html のフォルダー>'); process.exit(2); }
 const PUB = path.resolve(rest[0]), BF = path.join(PUB, 'beer-forecast');
 const nowMs = opt.now ? Date.parse(opt.now) : Date.now();
@@ -85,6 +88,16 @@ function fillLd(html, file, fn) {
   return html.replace(re, () => m[1] + JSON.stringify(o).replace(/<\//g, '<\\/') + m[3]);
 }
 
+/* 1時間に1回の起動のとき、いま書かなくてよいなら、その理由を返す */
+function skip(today, total) {
+  if (iso(nowMs).slice(11, 16) < READY) return 'まだ朝5時10分より前なので、気象庁の5時の発表を待ちます。';
+  try {
+    const d = JSON.parse(read(path.join(BF, 'data', JSN))), from = Date.parse(today + 'T05:00:00+09:00');
+    if (d.date === today && d.prefectures.length === total && d.prefectures.every(p => Date.parse(p.issued) >= from)) return 'きょう（' + today + '）の分は、もう書けています（気象庁 ' + V.issuedStr(d.issued) + '発表）。';
+  } catch (e) { /* 読めないときは、書き直す */ }
+  return null;
+}
+
 async function main() {
   const hub = read(path.join(BF, 'index.html')), mp = hub.match(/data-params="\/beer-forecast\/data\/(params-[0-9a-f]+\.json)"/), ma = hub.match(/src="\/beer-forecast\/(app-[0-9a-f]+\.js)"/);
   need(mp, '全国ページに、係数ファイルの名前がありません');
@@ -92,6 +105,8 @@ async function main() {
   if (!ma || !read(path.join(BF, ma[1])).includes(read(path.join(__dirname, 'src/core.js')))) console.warn('注意：公開中の画面の計算と、道具の core.js がちがいます。ページを作り直して、いっしょに上げてください。');
 
   const now = C.jstNow(nowMs), today = now.key, keys = []; for (let i = 0; i < 8; i++) keys.push(C.addDays(today, i));
+  const why = opt.hourly && skip(today, P.prefs.length);
+  if (why) { console.log(why); return; }
 
   /* 1) 47都道府県の予報を読む */
   const got = [], missing = [];

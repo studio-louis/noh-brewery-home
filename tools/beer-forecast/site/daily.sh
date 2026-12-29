@@ -8,12 +8,15 @@ cd "$(git rev-parse --show-toplevel)"
 git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 msg="$(mktemp)"
+# 決めた時刻の起動（1時間に1回）のときだけ、きょうの分がもう書けていれば何もしない。
+# 道具やページを直して main に送ったときと、手で動かしたときは、いつも書き直す。
+once=(); if [ "${GITHUB_EVENT_NAME:-}" = "schedule" ]; then once=(--hourly); fi
 
 for try in 1 2 3; do
   # いつも、いちばん新しい main から始める（ほかの人の変更を消さないため）
   git fetch -q --depth=1 origin main
   git reset -q --hard origin/main
-  node tools/beer-forecast/site/daily.js public_html --msg "$msg"
+  node tools/beer-forecast/site/daily.js public_html --msg "$msg" ${once[@]+"${once[@]}"}
 
   if [ -z "$(git status --porcelain)" ]; then echo "変わったところはありません。"; exit 0; fi
   # 決めた場所のほかが変わっていたら、記録しない
