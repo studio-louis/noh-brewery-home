@@ -466,6 +466,16 @@
   var top = D.querySelector('.top'); if (top) { var onS = function () { top.classList.toggle('solid', scrollY > 40); }; addEventListener('scroll', onS, { passive: true }); onS(); }
   var menu = D.querySelector('.menu'); if (menu) menu.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { menu.open = false; }); });
 
+  /* リンクから開いたとき（#trade など）：あとから中身が入って高さが変わっても、目的の欄に合わせておく。見る人が自分で動かしたら、そこでやめる */
+  (function () {
+    var t = location.hash.length > 1 && D.getElementById(location.hash.slice(1)), nv = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (!t || !('ResizeObserver' in window) || (nv && nv.type !== 'navigate')) return;
+    /* 合図には pointerdown だけを使い、once も使わない（iPhoneのブラウザーで、最初の1回のタップが効かなくなったため） */
+    var on = true, ro = new ResizeObserver(function () { if (on) t.scrollIntoView({ block: 'start', behavior: 'instant' }); }), stop = function () { on = false; };
+    ['pointerdown', 'wheel', 'keydown'].forEach(function (e) { addEventListener(e, stop, { passive: true }); });
+    ro.observe(D.querySelector('main')); setTimeout(function () { stop(); ro.disconnect(); }, 6000);
+  })();
+
   var src = B.getAttribute('data-params'), srcT = B.getAttribute('data-today');
   function todayFile() {
     if (!srcT) return Promise.resolve(null);

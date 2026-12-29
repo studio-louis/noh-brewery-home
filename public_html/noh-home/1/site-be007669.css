@@ -575,6 +575,8 @@ footer a:hover{color:#FFFFFF}
 @supports (backdrop-filter:blur(8px)){.top::before{backdrop-filter:blur(12px)}}
 .top.solid::before{opacity:1}
 body:has(.menu[open]){overflow:hidden}
+/* 上にお知らせの帯があるときも、メニューを開いているあいだは帯を画面のいちばん上に付ける（上にすき間ができないように） */
+.top:has(.menu[open]){position:fixed}
 .s-set .noshi{position:absolute;left:-1.5%;top:56.5%;width:22%;max-width:none;height:auto;transform:rotate(-6deg);transform-origin:50% 50%;filter:drop-shadow(0 1px 1px rgba(40,25,10,.3)) drop-shadow(5px 9px 9px rgba(40,25,10,.28))}
 .s-set .n-cap{left:-1%;right:auto;bottom:3.6%;opacity:1;font-size:12px}
 .s-free{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px;margin:0 0 22px!important;font-size:13px!important;line-height:1.4!important;letter-spacing:.02em}

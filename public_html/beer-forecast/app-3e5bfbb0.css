@@ -38,7 +38,9 @@ small{font-size:.8125em}
 .num{font-variant-numeric:tabular-nums}
 
 /* ---- ヘッダー（トップページと同じつくり） ---- */
-.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:30px;height:64px;padding:0 clamp(20px,4vw,52px);background:color-mix(in srgb,var(--bg) 92%,transparent);box-shadow:0 1px 0 var(--hair);backdrop-filter:blur(12px)}
+/* ぼかしは帯そのものではなく ::before に付ける。帯に backdrop-filter を付けると、中の position:fixed（スマホのメニュー）が画面いっぱいに開かず、帯の高さに閉じこめられる */
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:30px;height:64px;padding:0 clamp(20px,4vw,52px)}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--bg) 92%,transparent);box-shadow:0 1px 0 var(--hair);backdrop-filter:blur(12px)}
 .logo{border:0;font:700 14px/1.3 var(--sans);letter-spacing:.24em;white-space:nowrap;color:var(--ink)}
 .nav{display:flex;gap:24px;margin-left:auto;font-size:13px;letter-spacing:.08em}
 .nav a{border:0;white-space:nowrap;padding:12px 0;color:var(--ink)}
@@ -52,8 +54,7 @@ small{font-size:.8125em}
 .menu[open] summary::before{content:"CLOSE"}
 .menu nav{position:fixed;inset:0;z-index:1;background:var(--bg);overflow-y:auto;display:flex;flex-direction:column;padding:84px 28px 28px}
 .menu nav a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;border:0;border-bottom:1px solid var(--hair);font:600 19px/1.4 var(--serif);letter-spacing:.06em;color:var(--ink)}
-body:has(.menu[open]){overflow:hidden}
-@media (max-width:1060px){.nav{display:none}.menu{display:block}.shop{margin-left:auto;padding:8px 12px}.shop .lg{display:none}}
+@media (max-width:1060px){body:has(.menu[open]){overflow:hidden}.nav{display:none}.menu{display:block}.shop{margin-left:auto;padding:8px 12px}.shop .lg{display:none}}
 @media (max-width:480px){.logo{font-size:12px;letter-spacing:.14em}.top{gap:12px}}
 @media (max-width:379px){.logo{font-size:11px;letter-spacing:.06em}.top{gap:8px;padding:0 14px}}
 
